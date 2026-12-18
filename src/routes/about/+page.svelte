@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ArtworkFigure from '../../lib/components/site/ArtworkFigure.svelte';
 	import { Typography } from '@memorycore/design';
 	import PageIntro from '../../lib/components/site/PageIntro.svelte';
 	import PageMetadata from '../../lib/components/site/PageMetadata.svelte';
@@ -27,17 +28,7 @@
 					</Typography>
 				</div>
 			</div>
-			<div class="about-art" aria-hidden="true">
-				<img
-					class="clear-art"
-					src="/images/about/reclining-figure.webp"
-					alt=""
-					width="1536"
-					height="1024"
-					loading="lazy"
-					decoding="async"
-				/>
-			</div>
+			<ArtworkFigure page="about" />
 		</div>
 		<section class="principles" aria-labelledby="principles-heading">
 			<Typography variant="h2" id="principles-heading"
@@ -73,16 +64,22 @@
 <style>
 	.about-lead {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: minmax(0, 1fr) 47%;
+		gap: var(--mc-space-6);
+		align-items: center;
+		padding-block: var(--mc-space-7);
 	}
 
 	.about-copy {
-		align-content: start;
+		align-content: center;
 		display: grid;
 		position: relative;
 		z-index: 1;
 	}
 
+	.about-copy :global(.page-intro) {
+		padding-top: 0;
+	}
 	.about-statement {
 		display: grid;
 		gap: var(--mc-space-4);
@@ -94,28 +91,11 @@
 		margin: 0;
 	}
 
-	.about-art {
-		align-self: center;
-		display: grid;
-		max-block-size: 32rem;
-		filter: grayscale(1);
-		pointer-events: none;
-		transform: translateY(var(--mc-space-3));
-	}
-
-	.about-art img {
-		block-size: 100%;
-		grid-area: 1 / 1;
-		inline-size: 100%;
-		object-fit: contain;
-		transform: scaleX(-1);
-	}
-
 	.principles {
 		display: grid;
 		gap: var(--mc-space-5);
 		border-top: var(--rule);
-		margin-top: var(--mc-space-7);
+
 		padding-block: var(--mc-space-5);
 	}
 
@@ -137,11 +117,6 @@
 	@media (max-width: 52rem) {
 		.about-lead {
 			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.about-art {
-			inline-size: min(100%, 28rem);
-			justify-self: center;
 		}
 
 		.principles-grid {

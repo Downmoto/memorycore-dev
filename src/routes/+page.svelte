@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ArtworkFigure from '../lib/components/site/ArtworkFigure.svelte';
 	import ArrowRightIcon from 'phosphor-svelte/lib/ArrowRightIcon';
 	import { resolve } from '$app/paths';
 	import { Button, Typography } from '@memorycore/design';
@@ -64,25 +65,7 @@
 				>
 			</div>
 		</div>
-		<figure aria-hidden="true">
-			<img
-				src="/images/home/phaethon.webp"
-				width="1328"
-				height="1184"
-				alt=""
-				fetchpriority="high"
-			/>
-			<svg viewBox="0 0 500 450" fill="none" stroke="currentColor">
-				<path
-					d="M0 7h14M7 0v14M486 7h14M493 0v14M0 443h14M7 436v14M486 443h14M493 436v14"
-				/>
-				<circle cx="250" cy="225" r="189" stroke-opacity=".32" />
-				<path d="M7 225h486" />
-				<path d="M250 7v436" stroke-dasharray="2 5" stroke-opacity=".55" />
-				<rect x="245" y="220" width="10" height="10" fill="currentColor" />
-			</svg>
-			<figcaption>Fig. 01 / Phaethon</figcaption>
-		</figure>
+		<ArtworkFigure page="home" />
 	</section>
 	{#each [{ title: 'Tools', entries: tools }, { title: 'Libraries', entries: libraries }] as group, i (group.title)}
 		<section class="index">
@@ -135,8 +118,7 @@
 	}
 	h1,
 	h2,
-	h3,
-	figure {
+	h3 {
 		margin: 0;
 	}
 	.intro :global(.mc-typography.headline) {
@@ -163,32 +145,11 @@
 		font-size: var(--mc-font-size-2);
 		font-weight: var(--mc-font-weight-medium);
 	}
-	figure {
-		position: relative;
-		aspect-ratio: 10/9;
-		color: var(--accent);
-	}
-	figure img,
-	figure svg {
-		position: absolute;
-		width: 100%;
-		height: 100%;
-		object-fit: contain;
-	}
-	figure img {
-		filter: grayscale(1) contrast(1.15);
-	}
-	figcaption,
 	.number,
 	small {
 		font: var(--mc-font-size-1) var(--mc-font-family-space-mono);
 		letter-spacing: 0.045em;
 		text-transform: uppercase;
-	}
-	figcaption {
-		position: absolute;
-		bottom: 0;
-		left: var(--mc-space-6);
 	}
 	.index {
 		border-top: var(--rule);
@@ -254,10 +215,6 @@
 		}
 		.intro :global(.mc-typography.headline) {
 			font-size: 11vw;
-		}
-		figure {
-			width: min(100%, 26rem);
-			justify-self: center;
 		}
 		.actions {
 			gap: var(--mc-space-4);

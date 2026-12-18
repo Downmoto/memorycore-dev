@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ArtworkFigure from '../../lib/components/site/ArtworkFigure.svelte';
 	import { Button, Typography } from '@memorycore/design';
 	import PageIntro from '../../lib/components/site/PageIntro.svelte';
 	import PageMetadata from '../../lib/components/site/PageMetadata.svelte';
@@ -53,17 +54,7 @@
 				</div>
 			</section>
 		</div>
-		<div class="community-art" aria-hidden="true">
-			<img
-				class="clear-art"
-				src="/images/community/falling-figure.webp"
-				alt=""
-				width="1245"
-				height="1263"
-				loading="lazy"
-				decoding="async"
-			/>
-		</div>
+		<ArtworkFigure page="community" />
 	</div>
 </div>
 
@@ -71,7 +62,7 @@
 	.community-layout {
 		display: grid;
 		gap: var(--mc-space-5);
-		grid-template-columns: minmax(0, 3fr) minmax(18rem, 2fr);
+		grid-template-columns: minmax(0, 1fr) 47%;
 		isolation: isolate;
 	}
 
@@ -86,28 +77,9 @@
 		max-inline-size: 40rem;
 	}
 
-	.community-art {
-		align-self: center;
-		display: grid;
-		inline-size: 100%;
-		filter: grayscale(1);
-		pointer-events: none;
-	}
-
-	.community-art img {
-		block-size: auto;
-		grid-area: 1 / 1;
-		inline-size: 100%;
-	}
-
 	@media (max-width: 52rem) {
 		.community-layout {
 			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.community-art {
-			inline-size: min(100%, 28rem);
-			justify-self: center;
 		}
 	}
 </style>
