@@ -37,41 +37,39 @@
 <style>
 	.page-intro {
 		display: grid;
-		gap: 1rem;
-		padding-block: clamp(4rem, 9vw, 8rem);
+		gap: var(--mc-space-5);
+		padding-block: clamp(var(--mc-space-7), 7vw, var(--mc-space-9));
 	}
-
 	.page-intro.compact {
-		gap: 0;
-		padding-block: var(--mc-space-7) var(--mc-space-5);
+		padding-bottom: var(--mc-space-7);
 	}
-
-	:global(.title) {
-		font-size: clamp(2.5rem, 6vw, 5.5rem);
-		line-height: 0.96;
+	.page-intro :global(.mc-typography.title) {
+		font-size: clamp(2.4rem, 7vw, 5.75rem);
+		line-height: 1;
+		overflow-wrap: anywhere;
 	}
-
 	.display-title {
 		margin: 0;
 	}
 
-	:global(.eyebrow),
-	:global(.status) {
+	.page-intro :global(.mc-typography.eyebrow),
+	.page-intro :global(.mc-typography.status) {
 		font-family: var(--mc-font-family-space-mono, monospace);
 		font-size: 0.875rem;
 	}
 
-	:global(.eyebrow) {
+	.page-intro :global(.mc-typography.eyebrow) {
+		color: var(--accent);
 		text-transform: uppercase;
 	}
 
-	:global(.summary) {
+	.page-intro :global(.mc-typography.summary) {
 		font-size: clamp(1.125rem, 1.4vw, 1.375rem);
 		line-height: 1.5;
 		max-inline-size: 40rem;
 	}
 
-	:global(.status) {
+	.page-intro :global(.mc-typography.status) {
 		border-inline-start: 2px solid currentColor;
 		padding-inline-start: 0.75rem;
 	}

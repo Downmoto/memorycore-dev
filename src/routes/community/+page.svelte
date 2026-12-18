@@ -9,7 +9,7 @@
 <PageMetadata metadata={pages.community.metadata} />
 
 <div class="page-shell">
-	<div class="collection-glass community-glass">
+	<div class="community-layout">
 		<div class="community-copy">
 			<PageIntro title={pages.community.name} displayTitle compact />
 			<section
@@ -55,15 +55,6 @@
 		</div>
 		<div class="community-art" aria-hidden="true">
 			<img
-				class="glow-art"
-				src="/images/community/falling-figure.webp"
-				alt=""
-				width="1245"
-				height="1263"
-				loading="lazy"
-				decoding="async"
-			/>
-			<img
 				class="clear-art"
 				src="/images/community/falling-figure.webp"
 				alt=""
@@ -77,7 +68,7 @@
 </div>
 
 <style>
-	.community-glass {
+	.community-layout {
 		display: grid;
 		gap: var(--mc-space-5);
 		grid-template-columns: minmax(0, 3fr) minmax(18rem, 2fr);
@@ -89,8 +80,8 @@
 		z-index: 1;
 	}
 
-	.community-glass :global(.page-intro),
-	.community-glass .content-section {
+	.community-layout :global(.page-intro),
+	.community-layout .content-section {
 		inline-size: 100%;
 		max-inline-size: 40rem;
 	}
@@ -99,6 +90,7 @@
 		align-self: center;
 		display: grid;
 		inline-size: 100%;
+		filter: grayscale(1);
 		pointer-events: none;
 	}
 
@@ -108,13 +100,8 @@
 		inline-size: 100%;
 	}
 
-	.community-art .glow-art {
-		filter: blur(var(--mc-space-3));
-		opacity: 0.45;
-	}
-
 	@media (max-width: 52rem) {
-		.community-glass {
+		.community-layout {
 			grid-template-columns: minmax(0, 1fr);
 		}
 

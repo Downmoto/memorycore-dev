@@ -19,7 +19,7 @@
 	}
 </script>
 
-<header class="site-header">
+<header class="site-header page-shell">
 	<Button
 		appearance="link"
 		class="site-identity"
@@ -44,7 +44,7 @@
 		</div>
 		{#each site.navigation.filter((item) => item.prominent) as item (item.href)}
 			<Button
-				appearance="secondary"
+				appearance="link"
 				class="prominent-link"
 				href={resolve(item.href)}
 				aria-current={isCurrent(item.href) ? 'page' : undefined}
@@ -85,62 +85,48 @@
 
 <style>
 	.site-header {
-		align-items: center;
-		background: transparent;
-		border: var(--mc-border-width-default) solid
-			color-mix(in srgb, var(--mc-colour-border) 30%, transparent);
-		border-radius: var(--mc-radius-2);
-		box-shadow: var(--mc-shadow-1);
 		display: grid;
+		align-items: center;
 		grid-template-columns: 1fr auto 1fr;
-		inline-size: min(100% - (2 * var(--page-margin)), var(--content-width));
-		margin-inline: auto;
 		min-block-size: 5rem;
-		padding-inline: var(--mc-space-4);
-		-webkit-backdrop-filter: blur(5px);
-		backdrop-filter: blur(5px);
+		border-bottom: var(--rule);
 	}
-
-	:global(.site-identity) {
-		grid-column: 1;
-		inline-size: fit-content;
+	.site-header :global(.site-identity) {
+		justify-self: start;
 	}
-
-	:global(.site-logo) {
-		inline-size: 8.5rem;
+	.site-header :global(.site-logo) {
+		width: 9rem;
+		display: block;
 	}
-
 	.desktop-navigation {
-		align-items: center;
 		display: grid;
-		grid-column: 2 / 4;
+		grid-column: 2/4;
 		grid-template-columns: subgrid;
-	}
-
-	.primary-links {
 		align-items: center;
-		display: flex;
-		gap: clamp(var(--mc-space-4), 2.5vw, var(--mc-space-6));
 	}
-
+	.primary-links {
+		display: flex;
+		gap: var(--mc-space-6);
+	}
+	.desktop-navigation :global(.mc-button[data-appearance='link']) {
+		color: var(--mc-colour-text-primary);
+		font-size: var(--mc-font-size-2);
+		font-weight: var(--mc-font-weight-medium);
+	}
 	.desktop-navigation :global(.prominent-link) {
 		justify-self: end;
 	}
-
-	.desktop-navigation :global(.mc-button),
-	.mobile-links :global(.mc-button) {
-		font-weight: var(--mc-font-weight-medium);
-		text-underline-offset: var(--mc-space-1);
+	.desktop-navigation :global(.prominent-link)::after {
+		content: '→';
+		margin-left: var(--mc-space-2);
+		color: var(--accent);
 	}
-
-	.desktop-navigation :global(.mc-button) {
-		text-transform: uppercase;
+	.desktop-navigation :global([aria-current]),
+	.desktop-navigation :global(.mc-button:hover) {
+		color: var(--accent);
+		text-decoration: underline;
+		text-underline-offset: var(--mc-space-2);
 	}
-
-	.desktop-navigation :global(.mc-button:not([aria-current='page'])) {
-		text-decoration: none;
-	}
-
 	.mobile-navigation {
 		display: none;
 	}
@@ -179,7 +165,7 @@
 	.fallback-links {
 		background: var(--mc-colour-surface-high);
 		border-radius: var(--mc-radius-1);
-		box-shadow: var(--mc-shadow-2);
+		border: var(--rule);
 		inline-size: min(18rem, calc(100vw - var(--mc-space-7)));
 		inset-block-start: calc(100% + var(--mc-space-2));
 		inset-inline-end: 0;

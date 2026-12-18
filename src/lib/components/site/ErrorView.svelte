@@ -50,7 +50,7 @@
 
 	.error-code {
 		align-items: center;
-		background: var(--mc-brand-dark, #050507);
+		background: var(--mc-colour-grey-900);
 		display: flex;
 		isolation: isolate;
 		justify-content: center;
@@ -74,6 +74,7 @@
 		inset: 0;
 		object-fit: contain;
 		object-position: center;
+		filter: grayscale(1);
 		opacity: 0.9;
 		position: absolute;
 	}

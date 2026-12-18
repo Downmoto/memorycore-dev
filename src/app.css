@@ -1,7 +1,10 @@
 @import '@memorycore/design/styles.css';
 
 :root {
-	color-scheme: light dark;
+	--rule: var(--mc-border-width-default) solid var(--line);
+	--line: var(--mc-colour-grey-400);
+	--accent: var(--mc-colour-consumer-website-resource-primary-light);
+	color-scheme: light;
 	--content-width: var(--mc-size-container-maximum);
 	--page-margin: var(--mc-grid-margin-fluid);
 	background: var(--mc-colour-background);
@@ -9,6 +12,19 @@
 	font-family: var(--mc-font-family-roboto, sans-serif);
 }
 
+:root[data-mc-theme='dark'],
+.dark-theme {
+	color-scheme: dark;
+	--accent: var(--mc-colour-consumer-website-resource-primary-dark);
+	--rule: var(--mc-border-width-default) solid var(--line);
+	--line: var(--mc-colour-grey-700);
+}
+.site-shell main .mc-typography:is([data-variant='display'], h1, h2, h3) {
+	font-family: var(--mc-font-family-roboto);
+	font-weight: var(--mc-font-weight-medium);
+	letter-spacing: -0.05em;
+	text-wrap: balance;
+}
 body {
 	line-height: 1.55;
 	margin: 0;
@@ -31,118 +47,73 @@ a {
 }
 
 .content-section {
-	border-block-start: 1px solid currentColor;
+	border-block-start: var(--rule);
 	display: grid;
-	gap: 1.5rem;
+	gap: var(--mc-space-5);
 	padding-block: clamp(3rem, 7vw, 6rem);
 }
 
-.content-section h2,
-.content-section h3,
+main .content-section h2,
+main .content-section h3,
 .content-section p {
 	margin: 0;
 }
 
-.content-section h2 {
-	font-family: var(--mc-font-family-space-mono, monospace);
-	font-size: clamp(2rem, 4vw, 4rem);
-	line-height: 1.05;
+main .content-section h2.mc-typography {
+	font-size: clamp(1.65rem, 3vw, 2.75rem);
+	line-height: var(--mc-line-height-2);
 }
-
-.content-section h3 {
-	font-family: var(--mc-font-family-space-mono, monospace);
+main .content-section h3.mc-typography {
 	font-size: clamp(1.25rem, 2vw, 1.75rem);
 }
-
 .reading-copy {
 	display: grid;
-	gap: 1rem;
+	gap: var(--mc-space-4);
 	max-inline-size: 40rem;
-}
-
-.card-grid {
-	display: grid;
-	gap: 1.5rem;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.outline-card {
-	border: 1px solid currentColor;
-	display: grid;
-	gap: 1rem;
-	padding: clamp(1.25rem, 3vw, 2rem);
 }
 
 .collection-grid {
 	display: grid;
-	gap: 1.5rem;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--mc-space-6);
 }
-
-.collection-glass {
-	background: transparent;
-	border: var(--mc-border-width-default) solid
-		color-mix(in srgb, var(--mc-colour-border) 30%, transparent);
-	border-radius: var(--mc-radius-2);
-	box-shadow: var(--mc-shadow-1);
-	margin-block-end: var(--mc-space-5);
-	margin-block-start: var(--mc-space-5);
-	overflow: hidden;
-	padding-inline: var(--mc-space-5);
-	-webkit-backdrop-filter: blur(5px);
-	backdrop-filter: blur(5px);
-}
-
 .collection-section {
-	border-block-start: 0;
-	padding-block: 0 var(--mc-space-5);
+	padding-block: var(--mc-space-6);
 }
-
-.collection-card {
+.collection-grid .mc-card.collection-card {
 	display: grid;
 	grid-template-rows: auto 1fr auto;
-	min-block-size: clamp(19rem, 33vw, 26rem);
+	border: 0;
+	border-radius: 0;
+	border-block: var(--rule);
+	box-shadow: none;
+	background: transparent;
 }
-
-.collection-card-header,
-.collection-card-content,
-.collection-card-footer {
-	padding-inline: clamp(1.5rem, 3vw, 2.5rem);
+.mc-card.collection-card
+	:is(
+		.collection-card-header,
+		.collection-card-content,
+		.collection-card-footer
+	) {
+	padding: var(--mc-space-5) 0;
+	background: transparent;
 }
-
-.collection-card-footer {
-	background: var(--mc-colour-surface-low) !important;
-}
-
-.collection-card-header {
+.mc-card.collection-card .collection-card-header {
 	flex-direction: column;
+	align-items: start;
 	gap: var(--mc-space-5);
-	justify-content: flex-start;
-	padding-block: clamp(1.5rem, 3vw, 2.5rem) 0;
+	padding-bottom: 0;
 }
-
-.collection-card-content {
-	display: grid;
-	align-content: start;
-	gap: 1rem;
-	padding-block: 1rem clamp(2rem, 5vw, 4rem);
+.mc-card.collection-card .collection-card-content {
+	padding-bottom: var(--mc-space-7);
 }
-
-.collection-card .status-label {
-	color: var(--mc-colour-text-secondary);
+.collection-grid .collection-card .collection-card-header h3 {
+	font-size: var(--mc-font-size-4);
 }
-
-.collection-relationship {
-	margin: 0;
-	padding-block: 1rem;
-}
-
-.status-label {
-	font-family: var(--mc-font-family-space-mono, monospace);
-	font-size: 0.75rem;
+.collection-grid .collection-card .mc-typography.status-label {
+	font: var(--mc-font-size-1) var(--mc-font-family-space-mono);
 	text-transform: uppercase;
 }
-
 .link-list {
 	display: flex;
 	flex-wrap: wrap;
@@ -153,7 +124,6 @@ a {
 }
 
 @media (max-width: 42rem) {
-	.card-grid,
 	.collection-grid {
 		grid-template-columns: 1fr;
 	}
@@ -166,4 +136,9 @@ a {
 :focus-visible {
 	outline: 2px solid var(--mc-colour-interactive);
 	outline-offset: 3px;
+}
+
+/* Keep foreground and background in sync when the saved theme loads. */
+:root .site-shell .mc-button[data-appearance] {
+	transition: none;
 }

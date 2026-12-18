@@ -8,7 +8,7 @@
 <PageMetadata metadata={pages.privacy.metadata} />
 
 <div class="page-shell">
-	<div class="collection-glass privacy-glass">
+	<div class="privacy-layout">
 		<PageIntro title={pages.privacy.name} displayTitle compact />
 		<div class="privacy-content">
 			<section class="privacy-section" aria-labelledby="core-principle-heading">
@@ -99,7 +99,7 @@
 </div>
 
 <style>
-	.privacy-glass :global(.page-intro),
+	.privacy-layout :global(.page-intro),
 	.privacy-content {
 		inline-size: 100%;
 		margin-inline: auto;

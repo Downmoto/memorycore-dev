@@ -25,7 +25,7 @@
 	}
 </script>
 
-<footer class="site-footer">
+<footer class="site-footer page-shell">
 	<div class="introduction">
 		<Button appearance="link" href={resolve('/')} aria-label="MemoryCore home">
 			<Logo
@@ -38,8 +38,8 @@
 		<Typography variant="p">{site.tagline}</Typography>
 	</div>
 	<nav class="footer-navigation" aria-label="Footer">
-		<div class="footer-section" role="group" aria-label="Stuff">
-			<Typography class="section-heading" variant="small">Stuff</Typography>
+		<div class="footer-section" role="group" aria-label="Software">
+			<Typography class="section-heading" variant="small">Software</Typography>
 			<Button appearance="link" href={resolve('/tools')}
 				><Typography variant="small">Tools</Typography></Button
 			>
@@ -109,23 +109,20 @@
 
 <style>
 	.site-footer {
-		align-items: start;
-		background: transparent;
-		border: var(--mc-border-width-default) solid
-			color-mix(in srgb, var(--mc-colour-border) 30%, transparent);
-		border-radius: var(--mc-radius-2);
-		box-shadow: var(--mc-shadow-1);
 		display: grid;
-		gap: var(--mc-space-6);
-		grid-template-columns: 2fr 1fr 1fr;
-		inline-size: min(100% - (2 * var(--page-margin)), var(--content-width));
-		margin-inline: auto;
-		padding-block: var(--mc-space-5);
-		padding-inline: var(--mc-space-5);
-		-webkit-backdrop-filter: blur(5px);
-		backdrop-filter: blur(5px);
+		grid-template-columns: 1fr 1fr 1fr;
+		gap: var(--mc-space-7);
+		border-top: var(--rule);
+		padding-block: var(--mc-space-7) var(--mc-space-5);
+		margin-top: var(--mc-space-8);
 	}
-
+	.site-footer .footer-section :global(.mc-button[data-appearance='link']) {
+		color: var(--mc-colour-text-primary);
+	}
+	.footer-bottom {
+		border-top: var(--rule);
+		padding-top: var(--mc-space-4);
+	}
 	.footer-navigation {
 		display: grid;
 		gap: var(--mc-space-6);
@@ -168,7 +165,7 @@
 
 	.footer-section :global(.section-heading) {
 		font-weight: var(--mc-font-weight-bold);
-		text-transform: uppercase;
+		color: var(--mc-colour-text-secondary);
 	}
 
 	.site-footer :global(.mc-typography[data-variant='small']) {

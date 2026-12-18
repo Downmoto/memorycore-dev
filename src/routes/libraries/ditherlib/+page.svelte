@@ -357,9 +357,9 @@
 	}
 
 	.library-page :global(.content-section) {
-		border-block-start: 0;
+		border-block-start: var(--rule);
 		gap: clamp(var(--mc-space-5), 3vw, var(--mc-space-6));
-		padding-block: 0 var(--section-space);
+		padding-block: var(--mc-space-6) var(--section-space);
 	}
 
 	.section-heading {
@@ -389,8 +389,9 @@
 	}
 
 	.capability-grid {
-		background: var(--mc-colour-border);
-		border: var(--mc-border-width-default) solid var(--mc-colour-border);
+		background: var(--line);
+		gap: var(--mc-border-width-default);
+		border: var(--mc-border-width-default) solid var(--line);
 	}
 
 	.capability-grid article {
@@ -416,12 +417,12 @@
 		background-color: var(--mc-colour-surface-low);
 		background-image:
 			linear-gradient(
-				color-mix(in srgb, var(--mc-colour-border) 28%, transparent) 1px,
+				color-mix(in srgb, var(--line) 28%, transparent) 1px,
 				transparent 1px
 			),
 			linear-gradient(
 				90deg,
-				color-mix(in srgb, var(--mc-colour-border) 28%, transparent) 1px,
+				color-mix(in srgb, var(--line) 28%, transparent) 1px,
 				transparent 1px
 			);
 		background-size: var(--mc-space-5) var(--mc-space-5);
@@ -478,7 +479,7 @@
 
 	.quick-start pre {
 		background: var(--mc-colour-surface-low);
-		border: var(--mc-border-width-default) solid var(--mc-colour-border);
+		border: var(--mc-border-width-default) solid var(--line);
 		border-radius: var(--mc-radius-2);
 		font-family: var(--mc-font-family-space-mono, monospace);
 		font-size: var(--mc-typography-code-size, 0.875rem);

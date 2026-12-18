@@ -8,7 +8,7 @@
 <PageMetadata metadata={pages.about.metadata} />
 
 <div class="page-shell">
-	<div class="collection-glass">
+	<div class="about-layout">
 		<div class="about-lead">
 			<div class="about-copy">
 				<PageIntro title={pages.about.name} displayTitle compact />
@@ -28,15 +28,6 @@
 				</div>
 			</div>
 			<div class="about-art" aria-hidden="true">
-				<img
-					class="glow-art"
-					src="/images/about/reclining-figure.webp"
-					alt=""
-					width="1536"
-					height="1024"
-					loading="lazy"
-					decoding="async"
-				/>
 				<img
 					class="clear-art"
 					src="/images/about/reclining-figure.webp"
@@ -107,6 +98,7 @@
 		align-self: center;
 		display: grid;
 		max-block-size: 32rem;
+		filter: grayscale(1);
 		pointer-events: none;
 		transform: translateY(var(--mc-space-3));
 	}
@@ -119,15 +111,11 @@
 		transform: scaleX(-1);
 	}
 
-	.about-art .glow-art {
-		filter: blur(var(--mc-space-3));
-		opacity: 0.45;
-	}
-
 	.principles {
 		display: grid;
 		gap: var(--mc-space-5);
-		max-inline-size: 64rem;
+		border-top: var(--rule);
+		margin-top: var(--mc-space-7);
 		padding-block: var(--mc-space-5);
 	}
 

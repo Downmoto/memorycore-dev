@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Typography } from '@memorycore/design';
+	import { resolve } from '$app/paths';
+	import { Button, Typography } from '@memorycore/design';
 	import PageIntro from '../../../lib/components/site/PageIntro.svelte';
 	import PageMetadata from '../../../lib/components/site/PageMetadata.svelte';
 	import { dithertool } from '../../../lib/content/catalogue';
@@ -21,15 +22,10 @@
 			DitherTool is being rebuilt. A complete public overview will arrive with
 			the new application.
 		</Typography>
+		<div>
+			<Button appearance="link" href={resolve('/libraries/ditherlib')}
+				>Explore ditherlib</Button
+			>
+		</div>
 	</section>
 </div>
-
-<style>
-	.tool-page {
-		margin-block-end: var(--mc-space-5);
-	}
-
-	.tool-page :global(.content-section) {
-		border: 0;
-	}
-</style>

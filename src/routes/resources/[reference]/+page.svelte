@@ -43,11 +43,8 @@
 					>{resource.summary}</Typography
 				>
 				<div class="resource-actions">
-					<Button
-						class="resource-packet-button"
-						appearance="secondary"
-						size="large"
-						href="#files">Browse the packet</Button
+					<Button appearance="primary" size="large" href="#files"
+						>Browse the packet</Button
 					>
 					{#if video}
 						<Button
@@ -136,12 +133,7 @@
 			</div>
 		</ResourceSection>
 
-		<ResourceSection
-			id="citations"
-			label="Packet / 02"
-			title="Citations"
-			variant="dark"
-		>
+		<ResourceSection id="citations" label="Packet / 02" title="Citations">
 			<div class="source-list">
 				{#each resource.citations as source, index (source.id)}
 					<article class="source-row">
@@ -234,43 +226,45 @@
 	.resource-detail-page {
 		margin-block: var(--mc-space-5);
 	}
+	.resource-breadcrumb :global(a) {
+		flex-shrink: 0;
+	}
 	.resource-breadcrumb {
 		align-items: center;
 		border-block-end: var(--mc-border-width-default) solid
-			color-mix(in srgb, var(--resource-cream) 40%, transparent);
+			color-mix(in srgb, var(--resource-black) 25%, transparent);
 		display: flex;
 		gap: var(--mc-space-3);
-		padding: var(--mc-space-3) var(--mc-space-5);
-		text-transform: uppercase;
+		padding-block: var(--mc-space-3);
 	}
 	.resource-hero {
 		display: grid;
 		grid-template-columns: minmax(0, 1.5fr) minmax(19rem, 0.6fr);
-		min-block-size: clamp(42rem, 70vw, 56rem);
+		min-block-size: 32rem;
 	}
 	.resource-hero-main {
 		border-inline-end: var(--mc-border-width-default) solid
-			color-mix(in srgb, var(--resource-cream) 40%, transparent);
+			color-mix(in srgb, var(--resource-black) 25%, transparent);
 		display: flex;
 		flex-direction: column;
-		padding: clamp(var(--mc-space-5), 6vw, var(--mc-space-8));
+		gap: var(--mc-space-5);
+		padding-inline-end: var(--mc-space-5);
+		padding-block: clamp(var(--mc-space-5), 6vw, var(--mc-space-8));
 	}
 	.resource-overline {
 		display: flex;
 		font-family: var(--mc-font-family-space-mono, monospace);
 		justify-content: space-between;
 		letter-spacing: 0.06em;
-		text-transform: uppercase;
 	}
 	.resource-hero h1 {
 		margin-block: auto;
 	}
 	.resource-hero-main :global(.mc-typography.resource-title-line) {
 		display: block;
-		font-size: clamp(4rem, 8vw, 9.5rem);
+		font-size: clamp(2.5rem, 5.5vw, 5.5rem);
 		letter-spacing: -0.055em;
-		line-height: 0.78;
-		text-transform: uppercase;
+		line-height: 1;
 	}
 	.resource-hero-main :global(.resource-summary) {
 		font-size: clamp(1.15rem, 1.7vw, 1.5rem);
@@ -282,15 +276,6 @@
 		flex-wrap: wrap;
 		gap: var(--mc-space-3);
 		margin-block-start: var(--mc-space-5);
-	}
-	.resource-actions :global(.mc-button.resource-packet-button) {
-		background: transparent;
-		border: var(--mc-border-width-default) solid var(--resource-cream);
-		color: var(--resource-cream);
-	}
-	.resource-actions :global(.mc-button.resource-packet-button:hover) {
-		background: var(--resource-cream);
-		color: var(--resource-blue);
 	}
 	.resource-record {
 		background: color-mix(in srgb, var(--resource-black) 10%, transparent);
@@ -309,7 +294,7 @@
 		align-items: center;
 		aspect-ratio: 1;
 		border: var(--mc-border-width-default) solid
-			color-mix(in srgb, var(--resource-cream) 55%, transparent);
+			color-mix(in srgb, var(--resource-black) 25%, transparent);
 		border-radius: 50%;
 		display: flex;
 		font-family: var(--mc-font-family-space-mono, monospace);
@@ -323,40 +308,28 @@
 	}
 	.resource-record dl div {
 		border-block-start: var(--mc-border-width-default) solid
-			color-mix(in srgb, var(--resource-cream) 30%, transparent);
+			color-mix(in srgb, var(--resource-black) 25%, transparent);
 		display: flex;
 		font-family: var(--mc-font-family-space-mono, monospace);
 		font-size: var(--mc-typography-caption-size);
 		gap: var(--mc-space-3);
 		justify-content: space-between;
 		padding-block: var(--mc-space-3);
-		text-transform: uppercase;
 	}
 	.resource-record dd {
 		margin: 0;
 		text-align: end;
 	}
 	.packet-manifest {
-		--mc-colour-background: var(--resource-paper);
-		--mc-colour-interactive: var(--resource-blue);
-		--mc-colour-text-primary: var(--resource-black);
-		--mc-colour-text-secondary: color-mix(
-			in srgb,
-			var(--resource-black) 70%,
-			transparent
-		);
-
-		background: var(--resource-cream);
-		color: var(--resource-black);
+		border-top: var(--rule);
 		display: grid;
 		gap: var(--mc-space-5);
-		padding: clamp(var(--mc-space-5), 6vw, var(--mc-space-8));
+		padding-block: clamp(var(--mc-space-5), 6vw, var(--mc-space-8));
 	}
 	.packet-manifest :global(h2) {
 		font-family: var(--mc-font-family-space-mono, monospace);
-		font-size: clamp(2rem, 5vw, 4.5rem);
+		font-size: clamp(1.65rem, 3vw, 2.75rem);
 		letter-spacing: -0.06em;
-		text-transform: uppercase;
 	}
 	.manifest-grid {
 		background: var(--resource-black);
@@ -377,7 +350,6 @@
 	:global(.file-meta),
 	.unavailable {
 		font-family: var(--mc-font-family-space-mono, monospace);
-		text-transform: uppercase;
 	}
 	.manifest-grid strong {
 		font-size: clamp(1.5rem, 3vw, 2.5rem);
@@ -427,16 +399,15 @@
 	.related-section {
 		display: grid;
 		gap: var(--mc-space-5);
-		padding: clamp(var(--mc-space-5), 6vw, var(--mc-space-8));
+		padding-block: clamp(var(--mc-space-5), 6vw, var(--mc-space-8));
 	}
 	.related-section :global(h2) {
 		font-family: var(--mc-font-family-space-mono, monospace);
-		font-size: clamp(2rem, 5vw, 4.5rem);
+		font-size: clamp(1.65rem, 3vw, 2.75rem);
 		letter-spacing: -0.06em;
-		text-transform: uppercase;
 	}
 	.related-grid article {
-		border: var(--mc-border-width-default) solid var(--resource-cream);
+		border: var(--rule);
 		display: grid;
 		gap: var(--mc-space-4);
 		min-block-size: 16rem;
@@ -448,8 +419,8 @@
 		max-inline-size: 50rem;
 	}
 	.community-callout {
-		background: var(--resource-blue);
-		color: var(--resource-cream);
+		background: var(--mc-colour-surface-low);
+		color: var(--resource-black);
 		display: grid;
 		gap: var(--mc-space-4);
 		padding: var(--mc-space-5);
@@ -460,9 +431,9 @@
 		}
 		.resource-hero-main {
 			border-block-end: var(--mc-border-width-default) solid
-				color-mix(in srgb, var(--resource-cream) 40%, transparent);
+				color-mix(in srgb, var(--resource-black) 25%, transparent);
 			border-inline-end: 0;
-			min-block-size: 38rem;
+			min-block-size: 28rem;
 		}
 		.resource-record {
 			display: grid;
@@ -478,7 +449,7 @@
 			overflow: hidden;
 		}
 		.resource-hero-main :global(.mc-typography.resource-title-line) {
-			font-size: clamp(3.25rem, 15vw, 5rem);
+			font-size: clamp(2rem, 9vw, 4rem);
 		}
 		.resource-record,
 		.manifest-grid,

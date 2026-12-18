@@ -139,7 +139,7 @@ test('footer logo link only covers the mark', async ({ page }) => {
 	expect(linkBounds!.width).toBeLessThanOrEqual(logoBounds!.width + 2);
 });
 
-test('header links use the website Consumer colour', async ({ page }) => {
+test('header and footer links share a colour', async ({ page }) => {
 	await page.goto('/');
 	const headerLink = page
 		.locator('.desktop-navigation')
@@ -161,18 +161,24 @@ test('footer theme toggle applies and persists the selected theme', async ({
 	await page.goto('/tools');
 	const themeToggle = page.getByRole('button', { name: 'Dark mode' });
 
-	await expect(themeToggle).toHaveAttribute('aria-pressed', 'true');
-	await themeToggle.click();
-	await expect(page.locator('html')).toHaveAttribute('data-mc-theme', 'light');
-	await expect(
-		page.getByRole('contentinfo').locator('.footer-logo')
-	).toHaveAttribute('data-appearance', 'default');
-
-	await page.reload();
 	await expect(themeToggle).toHaveAttribute('aria-pressed', 'false');
-	await expect(page.locator('html')).toHaveAttribute('data-mc-theme', 'light');
+	for (const theme of ['dark', 'light']) {
+		await themeToggle.click();
+		await expect(page.locator('html')).toHaveAttribute('data-mc-theme', theme);
+		await expect(
+			page.getByRole('contentinfo').locator('.footer-logo')
+		).toHaveAttribute(
+			'data-appearance',
+			theme === 'dark' ? 'inverse' : 'default'
+		);
+		await page.reload();
+		await expect(themeToggle).toHaveAttribute(
+			'aria-pressed',
+			String(theme === 'dark')
+		);
+		await expect(page.locator('html')).toHaveAttribute('data-mc-theme', theme);
+	}
 });
-
 test('image comparison follows the pointer and supports the keyboard', async ({
 	page
 }) => {

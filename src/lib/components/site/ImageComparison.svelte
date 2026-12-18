@@ -87,9 +87,9 @@
 	}
 
 	.image-comparison:has(input:focus-visible) {
-		outline: var(--mc-border-width-emphasis, 2px) solid
+		outline: var(--mc-border-width-emphasised) solid
 			var(--mc-colour-interactive);
-		outline-offset: calc(-1 * var(--mc-border-width-emphasis, 2px));
+		outline-offset: calc(-1 * var(--mc-border-width-emphasised));
 	}
 
 	.image-comparison img {
@@ -133,7 +133,7 @@
 	.comparison-divider {
 		background: var(--mc-colour-text-primary);
 		box-shadow: 0 0 0 var(--mc-border-width-default) var(--mc-colour-background);
-		inline-size: var(--mc-border-width-emphasis, 2px);
+		inline-size: var(--mc-border-width-emphasised);
 		inset-block: 0;
 		inset-inline-start: var(--comparison-position);
 		pointer-events: none;

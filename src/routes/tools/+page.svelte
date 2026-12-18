@@ -21,7 +21,7 @@
 <PageMetadata metadata={pages.tools.metadata} />
 
 <div class="page-shell">
-	<div class="collection-page collection-glass">
+	<div class="collection-page collection-layout">
 		<PageIntro
 			title={pages.tools.name}
 			summary={pages.tools.summary}

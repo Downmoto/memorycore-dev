@@ -19,7 +19,7 @@
 <PageMetadata metadata={pages.libraries.metadata} />
 
 <div class="page-shell">
-	<div class="collection-page collection-glass">
+	<div class="collection-page collection-layout">
 		<PageIntro
 			title={pages.libraries.name}
 			summary={pages.libraries.summary}

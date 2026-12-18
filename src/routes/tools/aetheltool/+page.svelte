@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Typography } from '@memorycore/design';
+	import { resolve } from '$app/paths';
+	import { Button, Typography } from '@memorycore/design';
 	import PageIntro from '../../../lib/components/site/PageIntro.svelte';
 	import PageMetadata from '../../../lib/components/site/PageMetadata.svelte';
 	import { aetheltool } from '../../../lib/content/catalogue';
@@ -21,15 +22,10 @@
 			AethelTool is being rebuilt. A complete public overview will arrive with
 			the new application.
 		</Typography>
+		<div>
+			<Button appearance="link" href={resolve('/libraries/aethellib')}
+				>Explore aethellib</Button
+			>
+		</div>
 	</section>
 </div>
-
-<style>
-	.tool-page {
-		margin-block-end: var(--mc-space-5);
-	}
-
-	.tool-page :global(.content-section) {
-		border: 0;
-	}
-</style>
