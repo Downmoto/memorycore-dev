@@ -1,0 +1,10 @@
+# Unused source images and retired backgrounds
+/images/about/*.png
+/images/about/floyd-steinberg.webp
+/images/community/*.png
+/images/home/*.png
+/images/home/riemersma.webp
+/images/libraries/ditherlib/*.jpg
+/images/libraries/ditherlib/*.png
+/images/privacy/
+/images/tools/

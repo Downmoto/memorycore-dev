@@ -1,0 +1,455 @@
+<script lang="ts">
+	import { Button, Typography } from '@memorycore/design';
+	import PageMetadata from '../../../lib/components/site/PageMetadata.svelte';
+	import ResourceSection from '../../../lib/components/resources/ResourceSection.svelte';
+	import ResourceSurface from '../../../lib/components/resources/ResourceSurface.svelte';
+	import {
+		communityInvite,
+		externalDestinations
+	} from '../../../lib/content/external-destinations';
+	import type { Resource } from '../../../lib/content/types';
+
+	let { data }: { data: { resource: Resource } } = $props();
+	let resource = $derived(data.resource);
+	let video = $derived(
+		externalDestinations.find(({ id }) => id === resource.videoDestination)
+	);
+</script>
+
+<PageMetadata metadata={resource.metadata} />
+
+<div class="page-shell resource-detail-page">
+	<ResourceSurface>
+		<nav class="resource-breadcrumb" aria-label="Breadcrumb">
+			<Button appearance="link" href="/resources">Resources</Button>
+			<span aria-hidden="true">/</span>
+			<Typography variant="small">{resource.reference}</Typography>
+		</nav>
+
+		<header class="resource-hero">
+			<div class="resource-hero-main">
+				<div class="resource-overline">
+					<Typography variant="small">{resource.category}</Typography>
+					<Typography variant="small">{resource.publicationState}</Typography>
+				</div>
+				<h1>
+					{#each resource.titleLines as line (line)}
+						<Typography class="resource-title-line" variant="display"
+							>{line}</Typography
+						>
+					{/each}
+				</h1>
+				<Typography class="resource-summary" variant="lead"
+					>{resource.summary}</Typography
+				>
+				<div class="resource-actions">
+					<Button appearance="primary" size="large" href="#files"
+						>Browse the packet</Button
+					>
+					{#if video}
+						<Button
+							appearance="secondary"
+							size="large"
+							href={video.url}
+							rel="external"
+						>
+							Watch on {video.label}
+						</Button>
+					{/if}
+				</div>
+			</div>
+
+			<aside class="resource-record" aria-label="Resource record">
+				<Typography class="resource-code" variant="large"
+					>{resource.code}</Typography
+				>
+				<div class="resource-number" aria-hidden="true">1</div>
+				<dl>
+					<div>
+						<dt>Files</dt>
+						<dd>{String(resource.assets.length).padStart(2, '0')}</dd>
+					</div>
+					<div>
+						<dt>Citations</dt>
+						<dd>{String(resource.citations.length).padStart(2, '0')}</dd>
+					</div>
+					<div>
+						<dt>Research</dt>
+						<dd>{String(resource.research.length).padStart(2, '0')}</dd>
+					</div>
+				</dl>
+			</aside>
+		</header>
+
+		<section class="packet-manifest" aria-labelledby="manifest-heading">
+			<Typography id="manifest-heading" variant="h2">Packet contents</Typography
+			>
+			<div class="manifest-grid">
+				<div>
+					<span>01</span><strong>Files</strong><small
+						>{resource.assets.length} records</small
+					>
+				</div>
+				<div>
+					<span>02</span><strong>Citations</strong><small
+						>{resource.citations.length} sources</small
+					>
+				</div>
+				<div>
+					<span>03</span><strong>Research</strong><small
+						>{resource.research.length} sources</small
+					>
+				</div>
+				<div>
+					<span>04</span><strong>Rights</strong><small>Item-level notes</small>
+				</div>
+			</div>
+		</section>
+
+		<ResourceSection id="files" label="Packet / 01" title="Files">
+			<div class="file-list">
+				{#each resource.assets as asset (asset.id)}
+					<article class="file-row">
+						<div class="file-number" aria-hidden="true">
+							{String(resource.assets.indexOf(asset) + 1).padStart(2, '0')}
+						</div>
+						<div class="file-copy">
+							<Typography variant="h3">{asset.name}</Typography>
+							<Typography variant="p">{asset.description}</Typography>
+							<Typography class="file-meta" variant="small">
+								{asset.type} · {asset.format} · {asset.size} · {asset.revision}
+							</Typography>
+						</div>
+						{#if asset.downloadUrl}
+							<Button appearance="secondary" href={asset.downloadUrl}
+								>Download</Button
+							>
+						{:else}
+							<span class="unavailable">Not published</span>
+						{/if}
+					</article>
+				{/each}
+			</div>
+		</ResourceSection>
+
+		<ResourceSection id="citations" label="Packet / 02" title="Citations">
+			<div class="source-list">
+				{#each resource.citations as source, index (source.id)}
+					<article class="source-row">
+						<span>{String(index + 1).padStart(2, '0')}</span>
+						<div>
+							<Typography variant="h3">{source.title}</Typography>
+							<Typography variant="p">{source.description}</Typography>
+						</div>
+						<Button
+							class="source-link"
+							appearance="link"
+							href={source.url}
+							rel="external">{source.kind}</Button
+						>
+					</article>
+				{/each}
+			</div>
+		</ResourceSection>
+
+		<ResourceSection id="research" label="Packet / 03" title="Further research">
+			<div class="research-grid">
+				{#each resource.research as source, index (source.id)}
+					<article class="research-card">
+						<Typography variant="small"
+							>{String(index + 1).padStart(2, '0')} · {source.kind}</Typography
+						>
+						<Typography variant="h3">{source.title}</Typography>
+						<Typography variant="p">{source.description}</Typography>
+						<Button appearance="link" href={source.url} rel="external"
+							>Open source</Button
+						>
+					</article>
+				{/each}
+			</div>
+		</ResourceSection>
+
+		<section class="related-section" aria-labelledby="related-heading">
+			<Typography id="related-heading" variant="h2"
+				>Related MemoryCore work</Typography
+			>
+			<div class="related-grid">
+				{#each resource.relationships as relationship (relationship.id)}
+					<article>
+						<Typography variant="h3">{relationship.name}</Typography>
+						<Typography variant="p">{relationship.description}</Typography>
+						<Button appearance="secondary" href={relationship.href}
+							>Explore</Button
+						>
+					</article>
+				{/each}
+			</div>
+		</section>
+
+		<ResourceSection
+			id="rights"
+			label="Packet / 04"
+			title="Rights and corrections"
+		>
+			<div class="rights-copy">
+				<Typography variant="p">{resource.rightsStatement}</Typography>
+				{#if resource.corrections.length}
+					<ul>
+						{#each resource.corrections as correction (correction.date)}
+							<li>
+								<strong>{correction.date}</strong>
+								{correction.description}
+							</li>
+						{/each}
+					</ul>
+				{:else}
+					<Typography variant="small">No corrections recorded</Typography>
+				{/if}
+			</div>
+			<div class="community-callout">
+				<Typography variant="h3">Discuss the work</Typography>
+				<Typography variant="p"
+					>Questions, corrections, and useful extensions can continue in the
+					MemoryCore community.</Typography
+				>
+				<Button appearance="primary" href={communityInvite.url} rel="external"
+					>Join Discord</Button
+				>
+			</div>
+		</ResourceSection>
+	</ResourceSurface>
+</div>
+
+<style>
+	.resource-detail-page :global(.resource-section) {
+		margin-block-start: var(--section-gap);
+	}
+	.resource-detail-page {
+		margin-block-start: var(--mc-space-5);
+	}
+	.resource-breadcrumb :global(a) {
+		flex-shrink: 0;
+	}
+	.resource-breadcrumb {
+		align-items: center;
+		display: flex;
+		gap: var(--mc-space-3);
+		padding-block: var(--mc-space-3);
+	}
+	.resource-hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1.5fr) minmax(19rem, 0.6fr);
+		min-block-size: 32rem;
+	}
+	.resource-hero-main {
+		display: flex;
+		flex-direction: column;
+		gap: var(--mc-space-5);
+		padding-inline-end: var(--mc-space-5);
+		padding-block: var(--mc-space-6);
+	}
+	.resource-overline {
+		display: flex;
+		font-family: var(--mc-font-family-space-mono, monospace);
+		justify-content: space-between;
+		letter-spacing: 0.06em;
+	}
+	.resource-hero h1 {
+		margin-block: auto;
+	}
+	.resource-hero-main :global(.mc-typography.resource-title-line) {
+		display: block;
+		font-size: clamp(2.5rem, 5.5vw, 5.5rem);
+		letter-spacing: -0.055em;
+		line-height: 1;
+	}
+	.resource-hero-main :global(.resource-summary) {
+		font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+		line-height: 1.4;
+		max-inline-size: 45rem;
+	}
+	.resource-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--mc-space-3);
+		margin-block-start: var(--mc-space-5);
+	}
+	.resource-record {
+		background: color-mix(in srgb, var(--resource-black) 10%, transparent);
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: var(--mc-space-5);
+	}
+	.resource-record :global(.resource-code) {
+		font-family: var(--mc-font-family-space-mono, monospace);
+		font-size: clamp(2.5rem, 4vw, 4.5rem);
+		font-weight: bold;
+		letter-spacing: -0.08em;
+	}
+	.resource-number {
+		align-items: center;
+		aspect-ratio: 1;
+		border: var(--mc-border-width-default) solid
+			color-mix(in srgb, var(--resource-black) 25%, transparent);
+		border-radius: 50%;
+		display: flex;
+		font-family: var(--mc-font-family-space-mono, monospace);
+		font-size: clamp(4rem, 8vw, 8rem);
+		inline-size: min(100%, 16rem);
+		justify-content: center;
+		margin-inline: auto;
+	}
+	.resource-record dl {
+		margin: 0;
+	}
+	.resource-record dl div {
+		display: flex;
+		font-family: var(--mc-font-family-space-mono, monospace);
+		font-size: var(--mc-typography-caption-size);
+		gap: var(--mc-space-3);
+		justify-content: space-between;
+		padding-block: var(--mc-space-3);
+	}
+	.resource-record dd {
+		margin: 0;
+		text-align: end;
+	}
+	.packet-manifest {
+		display: grid;
+		gap: var(--mc-space-5);
+		margin-block-start: var(--section-gap);
+	}
+	.packet-manifest :global(h2) {
+		font-family: var(--mc-font-family-space-mono, monospace);
+		font-size: clamp(1.65rem, 3vw, 2.75rem);
+		letter-spacing: -0.06em;
+	}
+	.manifest-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+	.manifest-grid div {
+		background: var(--resource-cream);
+		display: grid;
+		gap: var(--mc-space-4);
+		align-content: start;
+		padding: var(--mc-space-4);
+	}
+	.manifest-grid span,
+	.manifest-grid small,
+	:global(.file-meta),
+	.unavailable {
+		font-family: var(--mc-font-family-space-mono, monospace);
+	}
+	.manifest-grid strong {
+		font-size: clamp(1.5rem, 3vw, 2.5rem);
+	}
+	.file-list,
+	.source-list {
+		display: grid;
+	}
+	.file-row,
+	.source-row {
+		align-items: center;
+		display: grid;
+		gap: var(--mc-space-4);
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		padding-block: var(--mc-space-5);
+	}
+	.file-number,
+	.source-row > span {
+		font-family: var(--mc-font-family-space-mono, monospace);
+		font-size: 1.5rem;
+		font-weight: bold;
+	}
+	.file-copy,
+	.source-row > div {
+		display: grid;
+		gap: var(--mc-space-2);
+	}
+	.unavailable {
+		border: var(--mc-border-width-default) solid currentColor;
+		font-size: var(--mc-typography-caption-size);
+		padding: var(--mc-space-3);
+	}
+	.research-grid,
+	.related-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.research-card {
+		display: grid;
+		gap: var(--mc-space-4);
+		align-content: start;
+		padding: var(--mc-space-5);
+	}
+	.related-section {
+		display: grid;
+		gap: var(--mc-space-5);
+		margin-block-start: var(--section-gap);
+	}
+	.related-section :global(h2) {
+		font-family: var(--mc-font-family-space-mono, monospace);
+		font-size: clamp(1.65rem, 3vw, 2.75rem);
+		letter-spacing: -0.06em;
+	}
+	.related-grid article {
+		display: grid;
+		gap: var(--mc-space-4);
+		align-content: start;
+		padding: var(--mc-space-5);
+	}
+	.rights-copy {
+		display: grid;
+		gap: var(--mc-space-4);
+		max-inline-size: 50rem;
+	}
+	.community-callout {
+		background: var(--mc-colour-surface-low);
+		color: var(--resource-black);
+		display: grid;
+		gap: var(--mc-space-4);
+		padding: var(--mc-space-5);
+	}
+	@media (max-width: 58rem) {
+		.resource-hero {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.resource-hero-main {
+			min-block-size: 28rem;
+		}
+		.resource-record {
+			display: grid;
+			gap: var(--mc-space-5);
+			grid-template-columns: 1fr 1fr;
+		}
+		.manifest-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 42rem) {
+		.resource-breadcrumb {
+			overflow: hidden;
+		}
+		.resource-hero-main :global(.mc-typography.resource-title-line) {
+			font-size: clamp(2rem, 9vw, 4rem);
+		}
+		.resource-record,
+		.manifest-grid,
+		.research-grid,
+		.related-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.file-row,
+		.source-row {
+			align-items: start;
+			grid-template-columns: auto minmax(0, 1fr);
+		}
+		.file-row > :last-child,
+		.source-row :global(.mc-button.source-link) {
+			grid-column: 2;
+			justify-self: start;
+		}
+	}
+</style>

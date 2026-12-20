@@ -1,0 +1,138 @@
+@import '@memorycore/design/styles.css';
+
+:root {
+	--line: var(--mc-colour-grey-400);
+	--accent: var(--mc-colour-consumer-website-resource-primary-light);
+	color-scheme: light;
+	--content-width: var(--mc-size-container-maximum);
+	--section-gap: clamp(var(--mc-space-7), 5vw, var(--mc-space-8));
+	--page-margin: var(--mc-grid-margin-fluid);
+	background: var(--mc-colour-background);
+	color: var(--mc-colour-text-primary);
+	font-family: var(--mc-font-family-roboto, sans-serif);
+}
+
+:root[data-mc-theme='dark'],
+.dark-theme {
+	color-scheme: dark;
+	--accent: var(--mc-colour-consumer-website-resource-primary-dark);
+	--line: var(--mc-colour-grey-700);
+}
+.site-shell main .mc-typography:is([data-variant='display'], h1, h2, h3) {
+	font-family: var(--mc-font-family-roboto);
+	font-weight: var(--mc-font-weight-medium);
+	letter-spacing: -0.05em;
+	text-wrap: balance;
+}
+body {
+	line-height: 1.55;
+	margin: 0;
+	min-width: 20rem;
+}
+
+a {
+	color: inherit;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+.page-shell {
+	inline-size: min(100% - (2 * var(--page-margin)), var(--content-width));
+	margin-inline: auto;
+}
+
+.content-section {
+	display: grid;
+	gap: var(--mc-space-5);
+}
+.content-section + .content-section {
+	margin-block-start: var(--section-gap);
+}
+
+main .content-section h2,
+main .content-section h3,
+.content-section p {
+	margin: 0;
+}
+
+main .content-section h2.mc-typography {
+	font-size: clamp(1.65rem, 3vw, 2.75rem);
+	line-height: var(--mc-line-height-2);
+}
+main .content-section h3.mc-typography {
+	font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+.reading-copy {
+	display: grid;
+	gap: var(--mc-space-4);
+	max-inline-size: 40rem;
+}
+
+.collection-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--mc-space-6);
+}
+
+.collection-grid .mc-card.collection-card {
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	background: transparent;
+}
+.mc-card.collection-card
+	:is(
+		.collection-card-header,
+		.collection-card-content,
+		.collection-card-footer
+	) {
+	padding: 0;
+	background: transparent;
+}
+.mc-card.collection-card .collection-card-header {
+	flex-direction: column;
+	align-items: start;
+	gap: var(--mc-space-5);
+	padding-bottom: 0;
+}
+.mc-card.collection-card .collection-card-content {
+	padding-block: var(--mc-space-3) var(--mc-space-4);
+}
+.collection-grid .collection-card .collection-card-header h3 {
+	font-size: var(--mc-font-size-4);
+}
+
+.link-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem 1.5rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+@media (max-width: 42rem) {
+	.collection-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.collection-card {
+		min-block-size: 0;
+	}
+}
+
+:focus-visible {
+	outline: 2px solid var(--mc-colour-interactive);
+	outline-offset: 3px;
+}
+
+/* Keep foreground and background in sync when the saved theme loads. */
+:root .site-shell .mc-button[data-appearance] {
+	transition: none;
+}

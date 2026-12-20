@@ -1,0 +1,79 @@
+<script lang="ts">
+	import ArtworkFigure from '../../lib/components/site/ArtworkFigure.svelte';
+	import { Button, Typography } from '@memorycore/design';
+	import PageIntro from '../../lib/components/site/PageIntro.svelte';
+	import PageMetadata from '../../lib/components/site/PageMetadata.svelte';
+	import { communityInvite } from '../../lib/content/external-destinations';
+	import { pages } from '../../lib/content/pages';
+</script>
+
+<PageMetadata metadata={pages.community.metadata} />
+
+<div class="page-shell">
+	<div class="community-layout">
+		<div class="community-copy">
+			<PageIntro title={pages.community.name} displayTitle compact />
+			<section class="content-section" aria-labelledby="expectations-heading">
+				<Typography variant="h2" id="expectations-heading"
+					>Expectations</Typography
+				>
+				<div class="reading-copy">
+					<Typography variant="p">
+						Participation should remain thoughtful, constructive, and attentive
+						to the people sharing work and technical knowledge.
+					</Typography>
+					<Typography variant="p">
+						Joining opens Discord, an external service. Review its privacy
+						information before participating.
+					</Typography>
+				</div>
+			</section>
+			<section class="content-section" aria-labelledby="purpose-heading">
+				<Typography variant="h2" id="purpose-heading"
+					>Join the discussion</Typography
+				>
+				<div class="reading-copy">
+					<Typography variant="p">
+						MemoryCore community activity centres on discussion of the Tools,
+						their open-source libraries, YouTube videos, and the creative
+						practices around them.
+					</Typography>
+					<Typography variant="p">
+						The MemoryCore Discord server hosts development updates, discussion,
+						feedback, and initial bug reports.
+					</Typography>
+					<Button appearance="primary" href={communityInvite.url} rel="external"
+						>Join Discord</Button
+					>
+				</div>
+			</section>
+		</div>
+		<ArtworkFigure page="community" />
+	</div>
+</div>
+
+<style>
+	.community-layout {
+		display: grid;
+		gap: var(--mc-space-5);
+		grid-template-columns: minmax(0, 1fr) 47%;
+		isolation: isolate;
+	}
+
+	.community-copy {
+		position: relative;
+		z-index: 1;
+	}
+
+	.community-layout :global(.page-intro),
+	.community-layout .content-section {
+		inline-size: 100%;
+		max-inline-size: 40rem;
+	}
+
+	@media (max-width: 52rem) {
+		.community-layout {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>
