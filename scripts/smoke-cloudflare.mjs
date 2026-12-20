@@ -1,3 +1,4 @@
+import { request } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
@@ -93,11 +94,27 @@ for (const path of paths) {
 		assert.match(cache, /immutable/);
 	}
 }
-for (const path of ['/missing-cutover-page', '/tools/missing-cutover-page']) {
-	const html = await (await check(path, 404)).text();
-	assert.match(html, /Page unavailable/);
-	for (const [, src] of html.matchAll(/src="(\/images\/[^"]+)"/g))
-		images.add(src);
+// Workers can return a plain 404 to subresource requests. Check the HTML
+// recovery page separately using the navigation header browsers send.
+const navigation = await request.newContext({
+	baseURL: origin.origin,
+	extraHTTPHeaders: { 'Sec-Fetch-Mode': 'navigate', Accept: 'text/html' }
+});
+try {
+	for (const path of ['/missing-cutover-page', '/tools/missing-cutover-page']) {
+		await check(path, 404);
+		const response = await navigation.get(path, {
+			maxRedirects: 0,
+			timeout: 15000
+		});
+		assert.equal(response.status(), 404, path);
+		const html = await response.text();
+		assert.match(html, /Page unavailable/);
+		for (const [, src] of html.matchAll(/src="(\/images\/[^"]+)"/g))
+			images.add(src);
+	}
+} finally {
+	await navigation.dispose();
 }
 for (const path of images)
 	assert.match(
