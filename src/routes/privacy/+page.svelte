@@ -16,9 +16,8 @@
 				></Typography
 			>
 			<Typography variant="p"
-				>Arad Fadaei operates MemoryCore in Ontario, Canada, and handles privacy
-				requests. This policy covers visits to memorycore.dev, email and the
-				MemoryCore community.</Typography
+				>MemoryCore is based in Ontario, Canada. This policy covers visits to
+				memorycore.dev, email and the MemoryCore community.</Typography
 			>
 			<section class="privacy-section" aria-labelledby="hosting-heading">
 				<Typography variant="h2" id="hosting-heading"
@@ -59,7 +58,7 @@
 					your question.</Typography
 				><Typography variant="p"
 					>To ask about your personal information or request access, correction
-					or deletion, contact Arad Fadaei at <Button
+					or deletion, contact MemoryCore at <Button
 						appearance="link"
 						href="mailto:privacy@memorycore.dev">privacy@memorycore.dev</Button
 					>.</Typography
