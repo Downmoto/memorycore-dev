@@ -36,10 +36,10 @@ Omit legal entity claims, address, release offers, ratings, prices, and availabi
 ## Security and privacy headers
 
 - Enforce HTTPS and canonical `www` through Cloudflare zone rules.
-- Apply a least-privilege Content Security Policy. The Cloudflare Web Analytics beacon is the only approved initial third-party script.
+- Apply a least-privilege Content Security Policy. No third-party analytics scripts are approved.
 - Use `X-Content-Type-Options: nosniff` for downloads and applicable static responses.
 - Do not expose source maps, environment files, credentials, private operational records, unpublished downloads, or absolute local paths.
-- Keep analytics absent from local and preview builds.
+- Keep analytics absent from all builds.
 - Keep all content usable when analytics and external services are blocked.
 
 ## Accessibility contract
@@ -86,7 +86,7 @@ Pre-release cold-build budgets at 390 by 844 and 1440 by 900 CSS px:
 | Initial compressed fonts | 180 KB | 180 KB |
 | Largest initial image | 400 KB | 600 KB |
 | Initial requests | 20 | 25 |
-| Third-party requests before action | Production analytics beacon only | Production analytics beacon only |
+| Third-party requests before action | None | None |
 
 Resource pages transfer no preview or download bytes before activation. Future in-house documentation pages ship no search index, interactive-example runtime, WebAssembly, or client syntax-highlighting bundle unless the visible topic uses it.
 
@@ -126,7 +126,7 @@ Vitest covers content validation and pure non-trivial logic. Playwright runs aga
 - Keyboard behaviour, focus, themes, reduced motion, forced colours, and approved viewports.
 - JavaScript-disabled shell, reading, downloads, and external links. Add in-house documentation coverage when those routes publish.
 - Request, byte, font, image, script, stylesheet, third-party, and eager-preview budgets.
-- Absence of analytics and unapproved origins outside production.
+- Absence of analytics and unapproved origins in every environment.
 
 Browser projects:
 

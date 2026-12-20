@@ -1,5 +1,6 @@
 /*
   Content-Security-Policy: frame-ancestors 'none'
+  Cache-Control: public, no-transform
   Permissions-Policy: camera=(), geolocation=(), microphone=()
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff

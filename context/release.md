@@ -9,8 +9,8 @@ Release owner: Arad Fadaei
 | Environment | Source | Rules |
 |---|---|---|
 | Local | Working tree | No analytics, production credentials, or external publication |
-| Preview | Non-production branch Worker Preview | `noindex`, no production analytics, no R2 writes |
-| Production | Protected `main` | `www.memorycore.dev`, production analytics, approved read-only public assets |
+| Preview | Non-production branch Worker Preview | `noindex`, no visitor analytics, no R2 writes |
+| Production | Protected `main` | `www.memorycore.dev`, no visitor analytics, approved read-only public assets |
 
 Use a reviewed pull request and Worker Preview as the release candidate. Add no staging branch, permanent staging domain, release train, gradual rollout, or separate deployment service.
 
@@ -64,11 +64,7 @@ Before each release, identify the last verified Worker version. After rollback, 
 
 ## Analytics operations
 
-Cloudflare Web Analytics is production-only and uses aggregate route, referrer, compatibility, page-load, and Core Web Vitals data. It uses no approved custom events, cookies, storage identifiers, fingerprinting, session replay, advertising pixels, redirect tracking, tag manager, or second analytics provider.
-
-Use the first 90 complete production days as the initial quantitative baseline. Store one aggregate snapshot in private operational records before the provider's available history expires. Set numeric targets after reviewing that evidence.
-
-Reconfirm data practices, retention, contractual terms, processing documents, pricing, and feature limits before launch. If legal review requires prior consent, keep the beacon disabled until a compliant choice exists.
+Keep Web Analytics disabled in every environment. Check Web Analytics → Manage site for any existing configuration and select Disable. Keep the [automatic injection safeguard](https://developers.cloudflare.com/web-analytics/get-started/) in `static/_headers`. Run the smoke checks again after attaching the custom domain. Verify the browser makes no analytics requests. Hosting and security logs are separate from visitor analytics.
 
 ## Resource operations
 

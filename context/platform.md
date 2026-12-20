@@ -150,7 +150,7 @@ Keep the initial deployment fully static. Request-time processing, authenticatio
 
 ## Conditional external systems
 
-- Cloudflare Web Analytics is the only initial analytics provider and loads on production `www` only.
+- Keep Cloudflare Web Analytics disabled on every host, including production.
 - R2 remains absent until the first approved asset exceeds repository policy.
 - Lemon Squeezy is the intended first Merchant of Record, subject to pre-launch provider and entity checks.
 - Paid installers and commercial secrets stay in private Tool release workflows and provider storage.

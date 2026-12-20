@@ -11,88 +11,75 @@
 	<div class="privacy-layout">
 		<PageIntro title={pages.privacy.name} displayTitle compact />
 		<div class="privacy-content">
-			<section class="privacy-section" aria-labelledby="core-principle-heading">
-				<Typography variant="h2" id="core-principle-heading"
-					>1. Core principle</Typography
+			<Typography variant="p"
+				>Effective <time datetime="2026-12-19">19 December 2026</time
+				></Typography
+			>
+			<Typography variant="p"
+				>Arad Fadaei operates MemoryCore in Ontario, Canada, and handles privacy
+				requests. This policy covers visits to memorycore.dev, email and the
+				MemoryCore community.</Typography
+			>
+			<section class="privacy-section" aria-labelledby="hosting-heading">
+				<Typography variant="h2" id="hosting-heading"
+					>Website hosting</Typography
+				><Typography variant="p"
+					>Cloudflare hosts and protects this site. When you open a page,
+					Cloudflare receives your IP address and details such as the requested
+					URL, the time of the request and your browser type. Cloudflare may log
+					this information to deliver the site, detect abuse and resolve
+					technical problems.</Typography
+				><Typography variant="p"
+					>Cloudflare may process request data outside Canada. Its <Button
+						appearance="link"
+						href="https://www.cloudflare.com/privacypolicy/"
+						>privacy policy</Button
+					> explains how it handles information about visitors to sites on its network.</Typography
 				>
-				<Typography variant="p">
-					We do not collect, store, share, or sell your personal information.
-					Our products and services are designed to function completely without
-					tracking you.
-				</Typography>
 			</section>
-
-			<section class="privacy-section" aria-labelledby="visitors-heading">
-				<Typography variant="h2" id="visitors-heading"
-					>2. Website visitors</Typography
+			<section class="privacy-section" aria-labelledby="preferences-heading">
+				<Typography variant="h2" id="preferences-heading"
+					>Analytics and site preferences</Typography
+				><Typography variant="p"
+					>MemoryCore does not use visitor analytics, advertising pixels or
+					tracking cookies on this site. Cloudflare may use security cookies to
+					distinguish legitimate requests from automated traffic.</Typography
+				><Typography variant="p"
+					>If you choose a light or dark theme, the site saves that choice in
+					your browser’s local storage. You can remove it by clearing site data
+					for this website.</Typography
 				>
-				<Typography variant="p">
-					When you visit our website, we do not log your IP address, use
-					tracking cookies, or employ analytics software to monitor your
-					behaviour.
-				</Typography>
 			</section>
-
-			<section class="privacy-section" aria-labelledby="software-heading">
-				<Typography variant="h2" id="software-heading"
-					>3. Applications and software</Typography
+			<section class="privacy-section" aria-labelledby="email-heading">
+				<Typography variant="h2" id="email-heading"
+					>Email and privacy requests</Typography
+				><Typography variant="p"
+					>MemoryCore uses Proton Mail to receive and reply to email. MemoryCore
+					uses your email address, message and any attachments to handle your
+					request. Please send only the details needed to answer your question.</Typography
+				><Typography variant="p"
+					>To ask about your personal information or request access, correction
+					or deletion, contact Arad Fadaei at <Button
+						appearance="link"
+						href="mailto:privacy@memorycore.dev">privacy@memorycore.dev</Button
+					>.</Typography
 				>
-				<Typography variant="p">
-					Our apps do not require you to create an account to purchase or use
-					them. We do not integrate Digital Rights Management (DRM) software,
-					telemetry, or crash reporting tools. Any data you generate while using
-					our applications remains entirely on your local device.
-				</Typography>
 			</section>
-
 			<section class="privacy-section" aria-labelledby="community-heading">
 				<Typography variant="h2" id="community-heading"
-					>4. Community and Discord server</Typography
+					>Community and external links</Typography
+				><Typography variant="p"
+					>If you join the MemoryCore Discord server, other members can see your
+					profile and messages in channels they can access. Moderators can
+					review posts and reports to manage the community. Avoid posting
+					private information in public channels.</Typography
+				><Typography variant="p"
+					><Button appearance="link" href="https://discord.com/privacy"
+						>Discord’s privacy policy</Button
+					> describes how Discord handles account and activity data. Other sites linked
+					from MemoryCore, including GitHub and YouTube, apply their own privacy policies
+					when you visit them.</Typography
 				>
-				<Typography variant="p">
-					We host a community server on Discord for our users. Please be aware
-					that Discord is an independent, third-party platform governed by its
-					own Privacy Policy and Terms of Service. When you join, participate
-					in, or use our Discord server, the data you generate is collected and
-					managed by Discord, not by us. We do not export, store, or process
-					your personal information from Discord. We encourage you to review
-					Discord's privacy policies to understand how they handle your
-					information before joining.
-				</Typography>
-			</section>
-
-			<section class="privacy-section" aria-labelledby="services-heading">
-				<Typography variant="h2" id="services-heading"
-					>5. Third-party services</Typography
-				>
-				<Typography variant="p">
-					Because we collect no personal data, we have no data to share with or
-					sell to third parties, advertisers, or data brokers. If you purchase
-					our software through a third-party storefront or payment processor,
-					that entity may collect payment and account information according to
-					its own independent privacy policy.
-				</Typography>
-			</section>
-
-			<section class="privacy-section" aria-labelledby="changes-heading">
-				<Typography variant="h2" id="changes-heading"
-					>6. Changes to this policy</Typography
-				>
-				<Typography variant="p">
-					If we ever change our practices and introduce features that require
-					data collection, we will update this policy and notify users clearly
-					before any changes take effect.
-				</Typography>
-			</section>
-
-			<section class="privacy-section" aria-labelledby="contact-heading">
-				<Typography variant="h2" id="contact-heading">7. Contact</Typography>
-				<Typography variant="p">
-					If you have any questions about our privacy practices, please contact
-					us at <Button appearance="link" href="mailto:privacy@memorycore.dev"
-						>privacy@memorycore.dev</Button
-					>, or on our public Discord server.
-				</Typography>
 			</section>
 		</div>
 	</div>

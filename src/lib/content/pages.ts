@@ -86,11 +86,11 @@ export const pages = {
 			'How MemoryCore handles personal information and third-party services.',
 		publicationState: 'preview',
 		owner: 'Arad Fadaei',
-		reviewedAt: '2026-11-20',
+		reviewedAt: '2026-12-19',
 		metadata: {
 			title: 'Privacy policy',
 			description:
-				'Learn how MemoryCore handles personal information, software data, third-party services, and community participation.',
+				'How MemoryCore handles website visits, theme preferences, email and community participation, and how to make a privacy request.',
 			canonicalPath: '/privacy',
 			indexing: 'noindex'
 		}

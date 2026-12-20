@@ -51,12 +51,12 @@ Prior review identified outstanding provenance for the four decorative figures o
 - [ ] Establish and document the monitored privacy-request procedure.
 - [ ] Verify inbound and outbound delivery for `privacy@memorycore.dev` through Proton.
 - [ ] Complete qualified legal review of the implemented data flows and final Privacy policy.
-- [ ] Confirm whether production analytics can launch without prior consent. Keep the beacon disabled until a compliant choice exists if legal review requires consent.
+- [ ] Confirm Web Analytics is disabled in Cloudflare and check for injected beacons on the production domain.
 
 ### 4. Review the frozen Worker Preview
 
 - [ ] Deploy the frozen candidate commit to its immutable branch Worker Preview.
-- [ ] Confirm the Preview is `noindex`, contains no production analytics, performs no R2 writes, and matches the reviewed commit.
+- [ ] Confirm the Preview is `noindex`, contains no visitor analytics, performs no R2 writes, and matches the reviewed commit.
 - [ ] Verify Home, one route from each page family, direct and nested unknown routes, response headers, canonicals, sitemap, robots policy, and changed external destinations.
 - [ ] Repeat the automated performance measurements against the deployed Preview.
 - [ ] Resolve every release blocker and obtain owner approval for the candidate.

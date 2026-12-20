@@ -53,8 +53,8 @@ Add a missing capability only when an approved workflow cannot be implemented or
 ## Environment contract
 
 - Local: no analytics, production credentials, or external publication.
-- Preview: branch Worker Preview, `noindex`, no production analytics, and no R2 writes.
-- Production: protected `main`, Cloudflare Workers Static Assets, production analytics, and approved read-only public assets.
+- Preview: branch Worker Preview, `noindex`, no visitor analytics, and no R2 writes.
+- Production: protected `main`, Cloudflare Workers Static Assets, no visitor analytics, and approved read-only public assets.
 - Keep three environments. Do not add a staging branch or permanent staging domain.
 
 ## Change governance

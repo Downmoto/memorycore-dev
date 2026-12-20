@@ -56,12 +56,25 @@ const paths = [
 	'/privacy',
 	...visibleResources.map((r) => r.metadata.canonicalPath)
 ];
+function checkPrivacy(html, path) {
+	assert.doesNotMatch(
+		html,
+		/cloudflareinsights\.com|data-cf-beacon|\/cdn-cgi\/rum/i,
+		path
+	);
+}
 const images = new Set();
 for (const path of paths) {
 	const response = await check(path);
 	const html = await response.text();
+	checkPrivacy(html, path);
 	assert(
 		html.includes('rel="canonical" href="' + canonical + path + '"'),
+		path
+	);
+	assert.match(
+		response.headers.get('cache-control') ?? '',
+		/no-transform/,
 		path
 	);
 	assert.equal(response.headers.get('x-frame-options'), 'DENY', path);
@@ -85,8 +98,6 @@ for (const path of paths) {
 		),
 		path
 	);
-	if (!live)
-		assert.doesNotMatch(html, /static\.cloudflareinsights\.com|data-cf-beacon/);
 	for (const [, src] of html.matchAll(/src="(\/images\/[^"]+)"/g))
 		images.add(src);
 	if (path === '/') {
@@ -112,6 +123,7 @@ try {
 		});
 		assert.equal(response.status(), 404, path);
 		const html = await response.text();
+		checkPrivacy(html, path);
 		assert.match(html, /Page unavailable/);
 		for (const [, src] of html.matchAll(/src="(\/images\/[^"]+)"/g))
 			images.add(src);
