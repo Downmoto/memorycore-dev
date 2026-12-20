@@ -82,7 +82,6 @@
 		</header>
 
 		<section class="packet-manifest" aria-labelledby="manifest-heading">
-			<Typography variant="small">Packet manifest</Typography>
 			<Typography id="manifest-heading" variant="h2">Packet contents</Typography
 			>
 			<div class="manifest-grid">
@@ -171,7 +170,6 @@
 		</ResourceSection>
 
 		<section class="related-section" aria-labelledby="related-heading">
-			<Typography variant="small">Connected work</Typography>
 			<Typography id="related-heading" variant="h2"
 				>Related MemoryCore work</Typography
 			>
@@ -223,16 +221,17 @@
 </div>
 
 <style>
+	.resource-detail-page :global(.resource-section) {
+		margin-block-start: var(--section-gap);
+	}
 	.resource-detail-page {
-		margin-block: var(--mc-space-5);
+		margin-block-start: var(--mc-space-5);
 	}
 	.resource-breadcrumb :global(a) {
 		flex-shrink: 0;
 	}
 	.resource-breadcrumb {
 		align-items: center;
-		border-block-end: var(--mc-border-width-default) solid
-			color-mix(in srgb, var(--resource-black) 25%, transparent);
 		display: flex;
 		gap: var(--mc-space-3);
 		padding-block: var(--mc-space-3);
@@ -243,13 +242,11 @@
 		min-block-size: 32rem;
 	}
 	.resource-hero-main {
-		border-inline-end: var(--mc-border-width-default) solid
-			color-mix(in srgb, var(--resource-black) 25%, transparent);
 		display: flex;
 		flex-direction: column;
 		gap: var(--mc-space-5);
 		padding-inline-end: var(--mc-space-5);
-		padding-block: clamp(var(--mc-space-5), 6vw, var(--mc-space-8));
+		padding-block: var(--mc-space-6);
 	}
 	.resource-overline {
 		display: flex;
@@ -307,8 +304,6 @@
 		margin: 0;
 	}
 	.resource-record dl div {
-		border-block-start: var(--mc-border-width-default) solid
-			color-mix(in srgb, var(--resource-black) 25%, transparent);
 		display: flex;
 		font-family: var(--mc-font-family-space-mono, monospace);
 		font-size: var(--mc-typography-caption-size);
@@ -321,10 +316,9 @@
 		text-align: end;
 	}
 	.packet-manifest {
-		border-top: var(--rule);
 		display: grid;
 		gap: var(--mc-space-5);
-		padding-block: clamp(var(--mc-space-5), 6vw, var(--mc-space-8));
+		margin-block-start: var(--section-gap);
 	}
 	.packet-manifest :global(h2) {
 		font-family: var(--mc-font-family-space-mono, monospace);
@@ -332,17 +326,14 @@
 		letter-spacing: -0.06em;
 	}
 	.manifest-grid {
-		background: var(--resource-black);
-		border: var(--mc-border-width-default) solid var(--resource-black);
 		display: grid;
-		gap: var(--mc-border-width-default);
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 	.manifest-grid div {
 		background: var(--resource-cream);
 		display: grid;
 		gap: var(--mc-space-4);
-		min-block-size: 11rem;
+		align-content: start;
 		padding: var(--mc-space-4);
 	}
 	.manifest-grid span,
@@ -361,7 +352,6 @@
 	.file-row,
 	.source-row {
 		align-items: center;
-		border-block-start: var(--mc-border-width-default) solid currentColor;
 		display: grid;
 		gap: var(--mc-space-4);
 		grid-template-columns: auto minmax(0, 1fr) auto;
@@ -386,20 +376,18 @@
 	.research-grid,
 	.related-grid {
 		display: grid;
-		gap: var(--mc-border-width-default);
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 	.research-card {
-		border: var(--mc-border-width-default) solid var(--resource-black);
 		display: grid;
 		gap: var(--mc-space-4);
-		min-block-size: 18rem;
+		align-content: start;
 		padding: var(--mc-space-5);
 	}
 	.related-section {
 		display: grid;
 		gap: var(--mc-space-5);
-		padding-block: clamp(var(--mc-space-5), 6vw, var(--mc-space-8));
+		margin-block-start: var(--section-gap);
 	}
 	.related-section :global(h2) {
 		font-family: var(--mc-font-family-space-mono, monospace);
@@ -407,10 +395,9 @@
 		letter-spacing: -0.06em;
 	}
 	.related-grid article {
-		border: var(--rule);
 		display: grid;
 		gap: var(--mc-space-4);
-		min-block-size: 16rem;
+		align-content: start;
 		padding: var(--mc-space-5);
 	}
 	.rights-copy {
@@ -430,9 +417,6 @@
 			grid-template-columns: minmax(0, 1fr);
 		}
 		.resource-hero-main {
-			border-block-end: var(--mc-border-width-default) solid
-				color-mix(in srgb, var(--resource-black) 25%, transparent);
-			border-inline-end: 0;
 			min-block-size: 28rem;
 		}
 		.resource-record {

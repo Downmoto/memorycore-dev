@@ -28,10 +28,7 @@
 			displayTitle
 			compact
 		/>
-		<section
-			class="content-section collection-section"
-			aria-labelledby="tool-list-heading"
-		>
+		<section class="content-section" aria-labelledby="tool-list-heading">
 			<Typography variant="h2" id="tool-list-heading"
 				>Creative software</Typography
 			>
@@ -40,11 +37,6 @@
 					{@const library = libraryById.get(tool.supportingLibrary)}
 					<Card class="collection-card">
 						<CardHeader class="collection-card-header">
-							<Typography class="status-label" variant="muted">
-								{tool.status === 'planned'
-									? 'Planned'
-									: 'In active development'}
-							</Typography>
 							<Typography variant="h3"
 								><Button
 									appearance="link"

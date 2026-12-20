@@ -31,8 +31,7 @@
 	.resource-section {
 		display: grid;
 		grid-template-columns: 1fr 3fr;
-		border-top: var(--rule);
-		padding-block: var(--mc-space-7);
+
 		gap: var(--mc-space-5);
 	}
 	.resource-rail :global(.mc-typography[data-variant]) {

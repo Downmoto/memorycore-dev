@@ -26,10 +26,7 @@
 			displayTitle
 			compact
 		/>
-		<section
-			class="content-section collection-section"
-			aria-labelledby="library-list-heading"
-		>
+		<section class="content-section" aria-labelledby="library-list-heading">
 			<Typography variant="h2" id="library-list-heading"
 				>Open-source foundations</Typography
 			>
@@ -38,9 +35,6 @@
 					{@const tool = toolById.get(library.supportingTool)}
 					<Card class="collection-card">
 						<CardHeader class="collection-card-header">
-							<Typography class="status-label" variant="muted">
-								{library.maturity === 'stable' ? 'Stable' : 'Pre-release'}
-							</Typography>
 							<Typography variant="h3"
 								><Button
 									appearance="link"

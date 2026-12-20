@@ -96,12 +96,13 @@
 				>Arad Fadaei leads MemoryCore, an independent creative software studio.</Typography
 			>
 			<div class="actions">
-				<Button appearance="link" href={resolve('/about')}
+				<Button appearance="secondary" href={resolve('/about')}
 					>About MemoryCore</Button
 				>
-				<Button appearance="link" href={resolve('/community')}>Community</Button
+				<Button appearance="secondary" href={resolve('/community')}
+					>Community</Button
 				>
-				<Button appearance="link" href={communityInvite.url} rel="external"
+				<Button appearance="primary" href={communityInvite.url} rel="external"
 					>Join Discord</Button
 				>
 			</div>
@@ -152,10 +153,9 @@
 		text-transform: uppercase;
 	}
 	.index {
-		border-top: var(--rule);
 		display: grid;
 		grid-template-columns: 1fr 3fr;
-		padding-block: var(--mc-space-5) var(--mc-space-7);
+		padding-block: var(--mc-space-4);
 	}
 	h2,
 	h3 {
@@ -165,7 +165,7 @@
 	}
 	h2 {
 		font-size: var(--mc-font-size-section);
-		padding-top: var(--mc-space-5);
+		padding-top: var(--mc-space-3);
 	}
 	.number {
 		color: var(--accent);
@@ -174,14 +174,11 @@
 	}
 	.entry {
 		display: grid;
-		grid-template-columns: 1fr 1.2fr auto auto;
+		grid-template-columns: 1fr 1.3fr 8rem auto;
 		align-items: center;
 		gap: var(--mc-space-5);
-		padding-block: var(--mc-space-5);
+		padding-block: var(--mc-space-3);
 		text-decoration: none;
-	}
-	.entry + .entry {
-		border-top: var(--rule);
 	}
 	h3 {
 		font-size: clamp(1.5rem, 2.65vw, 2.5rem);
@@ -194,15 +191,24 @@
 	.entry:focus-visible {
 		color: var(--accent);
 	}
+	.studio .actions {
+		gap: var(--mc-space-3);
+	}
 	.studio {
 		display: grid;
 		gap: var(--mc-space-5);
-		padding-top: var(--mc-space-5);
+		padding-top: var(--mc-space-3);
+	}
+	@media (max-width: 32rem) {
+		.studio .actions {
+			display: grid;
+			grid-template-columns: 1fr;
+		}
 	}
 	@media (max-width: 60rem) {
 		.index {
 			grid-template-columns: 1fr;
-			gap: var(--mc-space-4);
+			gap: var(--mc-space-2);
 		}
 		h2 {
 			padding-top: 0;
@@ -230,9 +236,6 @@
 		.entry span,
 		small {
 			grid-column: 1/-1;
-		}
-		.index {
-			padding-bottom: var(--mc-space-5);
 		}
 	}
 </style>

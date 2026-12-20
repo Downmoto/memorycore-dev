@@ -84,7 +84,6 @@
 		display: grid;
 		gap: var(--mc-space-4);
 		max-inline-size: 40rem;
-		padding-block-end: var(--mc-space-5);
 	}
 
 	.about-statement :global(.mc-typography) {
@@ -94,9 +93,6 @@
 	.principles {
 		display: grid;
 		gap: var(--mc-space-5);
-		border-top: var(--rule);
-
-		padding-block: var(--mc-space-5);
 	}
 
 	.principles-grid {

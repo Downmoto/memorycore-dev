@@ -9,11 +9,7 @@
 <PageMetadata metadata={aethellib.metadata} />
 
 <div class="page-shell library-page">
-	<PageIntro
-		eyebrow="Rust library"
-		title={aethellib.name}
-		summary={aethellib.summary}
-	/>
+	<PageIntro title={aethellib.name} summary={aethellib.summary} />
 	<section class="content-section" aria-labelledby="construction-heading">
 		<Typography variant="h2" id="construction-heading"
 			>Under construction</Typography

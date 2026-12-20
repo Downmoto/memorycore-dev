@@ -44,7 +44,7 @@
 		</div>
 		{#each site.navigation.filter((item) => item.prominent) as item (item.href)}
 			<Button
-				appearance="link"
+				appearance="primary"
 				class="prominent-link"
 				href={resolve(item.href)}
 				aria-current={isCurrent(item.href) ? 'page' : undefined}
@@ -89,7 +89,6 @@
 		align-items: center;
 		grid-template-columns: 1fr auto 1fr;
 		min-block-size: 5rem;
-		border-bottom: var(--rule);
 	}
 	.site-header :global(.site-identity) {
 		justify-self: start;
@@ -116,13 +115,8 @@
 	.desktop-navigation :global(.prominent-link) {
 		justify-self: end;
 	}
-	.desktop-navigation :global(.prominent-link)::after {
-		content: '→';
-		margin-left: var(--mc-space-2);
-		color: var(--accent);
-	}
-	.desktop-navigation :global([aria-current]),
-	.desktop-navigation :global(.mc-button:hover) {
+	.primary-links :global([aria-current]),
+	.primary-links :global(.mc-button:hover) {
 		color: var(--accent);
 		text-decoration: underline;
 		text-underline-offset: var(--mc-space-2);
@@ -165,7 +159,7 @@
 	.fallback-links {
 		background: var(--mc-colour-surface-high);
 		border-radius: var(--mc-radius-1);
-		border: var(--rule);
+		border: var(--mc-border-width-default) solid var(--line);
 		inline-size: min(18rem, calc(100vw - var(--mc-space-7)));
 		inset-block-start: calc(100% + var(--mc-space-2));
 		inset-inline-end: 0;

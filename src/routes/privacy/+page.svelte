@@ -108,12 +108,12 @@
 
 	.privacy-content {
 		display: grid;
+		gap: var(--mc-space-6);
 	}
 
 	.privacy-section {
 		display: grid;
 		gap: var(--mc-space-4);
-		padding-block-end: var(--mc-space-6);
 	}
 
 	.privacy-section :global(.mc-typography) {

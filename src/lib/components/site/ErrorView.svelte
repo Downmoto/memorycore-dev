@@ -17,7 +17,6 @@
 		<Typography class="code" variant="display">404</Typography>
 	</div>
 	<div class="error-content">
-		<Typography class="eyebrow" variant="muted">Unknown route</Typography>
 		<Typography id="error-title" class="title" variant="h1"
 			>Page unavailable</Typography
 		>
@@ -107,7 +106,6 @@
 		word-break: normal;
 	}
 
-	.error-content :global(.eyebrow),
 	.error-content :global(.recovery-label) {
 		font-family: var(--mc-font-family-space-mono, monospace);
 		text-transform: uppercase;

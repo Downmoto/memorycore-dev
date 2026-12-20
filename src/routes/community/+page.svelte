@@ -13,10 +13,7 @@
 	<div class="community-layout">
 		<div class="community-copy">
 			<PageIntro title={pages.community.name} displayTitle compact />
-			<section
-				class="content-section collection-section"
-				aria-labelledby="expectations-heading"
-			>
+			<section class="content-section" aria-labelledby="expectations-heading">
 				<Typography variant="h2" id="expectations-heading"
 					>Expectations</Typography
 				>
@@ -31,10 +28,7 @@
 					</Typography>
 				</div>
 			</section>
-			<section
-				class="content-section collection-section"
-				aria-labelledby="purpose-heading"
-			>
+			<section class="content-section" aria-labelledby="purpose-heading">
 				<Typography variant="h2" id="purpose-heading"
 					>Join the discussion</Typography
 				>

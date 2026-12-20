@@ -9,11 +9,7 @@
 <PageMetadata metadata={dithertool.metadata} />
 
 <div class="page-shell tool-page">
-	<PageIntro
-		eyebrow="Creative tool"
-		title={dithertool.name}
-		summary={dithertool.summary}
-	/>
+	<PageIntro title={dithertool.name} summary={dithertool.summary} />
 	<section class="content-section" aria-labelledby="construction-heading">
 		<Typography variant="h2" id="construction-heading"
 			>Under construction</Typography

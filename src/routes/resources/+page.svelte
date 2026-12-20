@@ -7,9 +7,6 @@
 	import { pages } from '../../lib/content/pages';
 	import { resources } from '../../lib/content/resources';
 
-	const publishedResources = resources.filter(
-		({ publicationState }) => publicationState === 'published'
-	);
 	const previewResource = resources.find(
 		({ publicationState }) => publicationState === 'preview'
 	);
@@ -45,8 +42,6 @@
 		<PageIntro
 			title={pages.resources.name}
 			summary={pages.resources.summary}
-			eyebrow={String(publishedResources.length).padStart(2, '0') +
-				' available resources'}
 			displayTitle
 		/>
 		<ResourceSection
@@ -105,20 +100,27 @@
 	}
 
 	.packet-grid {
-		background: var(--resource-line);
-		border: var(--mc-border-width-default) solid var(--resource-line);
+		background: var(--mc-colour-surface-low);
+		border-radius: var(--mc-radius-2);
 		display: grid;
 		min-width: 0;
-		gap: var(--mc-border-width-default);
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 
+	@media (max-width: 64rem) {
+		.packet-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 28rem) {
+		.packet-grid {
+			grid-template-columns: 1fr;
+		}
+	}
 	.packet-part {
-		background: var(--resource-cream);
 		display: flex;
 		flex-direction: column;
-		gap: var(--mc-space-4);
-		justify-content: space-between;
+		gap: var(--mc-space-2);
 		padding: var(--mc-space-4);
 	}
 

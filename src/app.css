@@ -1,11 +1,11 @@
 @import '@memorycore/design/styles.css';
 
 :root {
-	--rule: var(--mc-border-width-default) solid var(--line);
 	--line: var(--mc-colour-grey-400);
 	--accent: var(--mc-colour-consumer-website-resource-primary-light);
 	color-scheme: light;
 	--content-width: var(--mc-size-container-maximum);
+	--section-gap: clamp(var(--mc-space-7), 5vw, var(--mc-space-8));
 	--page-margin: var(--mc-grid-margin-fluid);
 	background: var(--mc-colour-background);
 	color: var(--mc-colour-text-primary);
@@ -16,7 +16,6 @@
 .dark-theme {
 	color-scheme: dark;
 	--accent: var(--mc-colour-consumer-website-resource-primary-dark);
-	--rule: var(--mc-border-width-default) solid var(--line);
 	--line: var(--mc-colour-grey-700);
 }
 .site-shell main .mc-typography:is([data-variant='display'], h1, h2, h3) {
@@ -47,10 +46,11 @@ a {
 }
 
 .content-section {
-	border-block-start: var(--rule);
 	display: grid;
 	gap: var(--mc-space-5);
-	padding-block: clamp(3rem, 7vw, 6rem);
+}
+.content-section + .content-section {
+	margin-block-start: var(--section-gap);
 }
 
 main .content-section h2,
@@ -77,15 +77,12 @@ main .content-section h3.mc-typography {
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: var(--mc-space-6);
 }
-.collection-section {
-	padding-block: var(--mc-space-6);
-}
+
 .collection-grid .mc-card.collection-card {
 	display: grid;
 	grid-template-rows: auto 1fr auto;
 	border: 0;
 	border-radius: 0;
-	border-block: var(--rule);
 	box-shadow: none;
 	background: transparent;
 }
@@ -95,7 +92,7 @@ main .content-section h3.mc-typography {
 		.collection-card-content,
 		.collection-card-footer
 	) {
-	padding: var(--mc-space-5) 0;
+	padding: 0;
 	background: transparent;
 }
 .mc-card.collection-card .collection-card-header {
@@ -105,15 +102,12 @@ main .content-section h3.mc-typography {
 	padding-bottom: 0;
 }
 .mc-card.collection-card .collection-card-content {
-	padding-bottom: var(--mc-space-7);
+	padding-block: var(--mc-space-3) var(--mc-space-4);
 }
 .collection-grid .collection-card .collection-card-header h3 {
 	font-size: var(--mc-font-size-4);
 }
-.collection-grid .collection-card .mc-typography.status-label {
-	font: var(--mc-font-size-1) var(--mc-font-family-space-mono);
-	text-transform: uppercase;
-}
+
 .link-list {
 	display: flex;
 	flex-wrap: wrap;

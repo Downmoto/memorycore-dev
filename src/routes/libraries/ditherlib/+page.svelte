@@ -112,15 +112,10 @@
 <PageMetadata metadata={ditherlib.metadata} />
 
 <div class="page-shell library-page">
-	<PageIntro
-		eyebrow="Rust library"
-		title={ditherlib.name}
-		summary={ditherlib.summary}
-	/>
+	<PageIntro title={ditherlib.name} summary={ditherlib.summary} />
 
 	<section class="content-section" aria-labelledby="model-heading">
 		<div class="section-heading">
-			<Typography variant="small">Rendering model</Typography>
 			<Typography variant="h2" id="model-heading"
 				>Build effects without changing the source</Typography
 			>
@@ -142,7 +137,6 @@
 
 	<section class="content-section" aria-labelledby="effects-heading">
 		<div class="section-heading">
-			<Typography variant="small">Effect catalogue</Typography>
 			<Typography variant="h2" id="effects-heading"
 				>From threshold to Riemersma</Typography
 			>
@@ -159,7 +153,6 @@
 
 	<section class="content-section" aria-labelledby="control-heading">
 		<div class="section-heading">
-			<Typography variant="small">Render control</Typography>
 			<Typography variant="h2" id="control-heading"
 				>Choose the colour, area, and order</Typography
 			>
@@ -218,7 +211,6 @@
 
 	<section class="content-section quick-start" aria-labelledby="start-heading">
 		<div class="section-heading">
-			<Typography variant="small">Quick start</Typography>
 			<Typography variant="h2" id="start-heading">Threshold an image</Typography
 			>
 			<Typography variant="p"
@@ -268,7 +260,6 @@
 
 	<section class="content-section" aria-labelledby="examples-heading">
 		<div class="section-heading">
-			<Typography variant="small">Runnable examples</Typography>
 			<Typography variant="h2" id="examples-heading"
 				>Explore the API by output</Typography
 			>
@@ -285,7 +276,6 @@
 
 	<section class="content-section" aria-labelledby="formats-heading">
 		<div class="section-heading">
-			<Typography variant="small">Formats and errors</Typography>
 			<Typography variant="h2" id="formats-heading"
 				>Bring pixels or decode an image</Typography
 			>
@@ -309,7 +299,6 @@
 		aria-labelledby="tool-heading"
 	>
 		<div class="section-heading">
-			<Typography variant="small">Built into MemoryCore</Typography>
 			<Typography variant="h2" id="tool-heading"
 				>Powers {dithertool.name}</Typography
 			>
@@ -325,9 +314,11 @@
 		</div>
 	</section>
 
-	<section class="content-section" aria-labelledby="destinations-heading">
+	<section
+		class="content-section relationship-section"
+		aria-labelledby="destinations-heading"
+	>
 		<div class="section-heading">
-			<Typography variant="small">Destinations</Typography>
 			<Typography variant="h2" id="destinations-heading"
 				>Use ditherlib</Typography
 			>
@@ -346,22 +337,6 @@
 </div>
 
 <style>
-	.library-page {
-		--section-space: clamp(
-			var(--mc-space-8),
-			9vw,
-			calc(var(--mc-space-9) + var(--mc-space-6))
-		);
-
-		margin-block-end: var(--mc-space-5);
-	}
-
-	.library-page :global(.content-section) {
-		border-block-start: var(--rule);
-		gap: clamp(var(--mc-space-5), 3vw, var(--mc-space-6));
-		padding-block: var(--mc-space-6) var(--section-space);
-	}
-
 	.section-heading {
 		align-content: start;
 		align-self: start;
@@ -375,7 +350,6 @@
 		align-self: start;
 	}
 
-	.section-heading :global(.mc-typography:first-child),
 	.destination-list > li > span {
 		font-family: var(--mc-font-family-space-mono, monospace);
 		letter-spacing: 0.05em;
@@ -388,20 +362,15 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
-	.capability-grid {
-		background: var(--line);
-		gap: var(--mc-border-width-default);
-		border: var(--mc-border-width-default) solid var(--line);
-	}
-
 	.capability-grid article {
 		display: grid;
 		gap: var(--mc-space-4);
-		padding: clamp(var(--mc-space-5), 4vw, var(--mc-space-7));
+		align-content: start;
 	}
 
-	.capability-grid article {
-		background: var(--mc-colour-background);
+	.capability-grid,
+	.example-list {
+		gap: var(--mc-space-5) var(--mc-space-6);
 	}
 
 	.control-grid {
@@ -479,7 +448,6 @@
 
 	.quick-start pre {
 		background: var(--mc-colour-surface-low);
-		border: var(--mc-border-width-default) solid var(--line);
 		border-radius: var(--mc-radius-2);
 		font-family: var(--mc-font-family-space-mono, monospace);
 		font-size: var(--mc-typography-code-size, 0.875rem);
@@ -502,20 +470,14 @@
 	}
 
 	.example-list {
-		border-block-start: var(--mc-border-width-default) solid currentColor;
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
 	.example-list li {
-		border-block-end: var(--mc-border-width-default) solid currentColor;
 		display: grid;
 		gap: var(--mc-space-3);
-		padding: var(--mc-space-4);
-	}
-
-	.example-list li:nth-child(odd) {
-		border-inline-end: var(--mc-border-width-default) solid currentColor;
+		align-content: start;
 	}
 
 	.example-list code,
@@ -542,7 +504,7 @@
 	}
 
 	.relationship-section {
-		grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.7fr);
+		grid-template-columns: minmax(0, 0.7fr) minmax(16rem, 1fr);
 	}
 
 	.relationship-section :global(.mc-button) {
@@ -550,17 +512,15 @@
 	}
 
 	.destination-list {
-		border-block-start: var(--mc-border-width-default) solid currentColor;
 		display: grid;
+		gap: var(--mc-space-3);
 	}
 
 	.destination-list li {
 		align-items: center;
-		border-block-end: var(--mc-border-width-default) solid currentColor;
 		display: grid;
 		gap: var(--mc-space-4);
-		grid-template-columns: minmax(8rem, 0.35fr) minmax(0, 1fr);
-		padding-block: var(--mc-space-4);
+		grid-template-columns: 8rem minmax(0, 1fr);
 	}
 
 	.destination-list > li > span {
@@ -591,12 +551,8 @@
 			grid-template-columns: minmax(0, 1fr);
 		}
 
-		.example-list li:nth-child(odd) {
-			border-inline-start: 0;
-			border-inline-end: 0;
-		}
-
 		.destination-list li {
+			gap: var(--mc-space-1);
 			align-items: start;
 			grid-template-columns: minmax(0, 1fr);
 		}

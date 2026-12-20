@@ -8,7 +8,6 @@
 
 <style>
 	.resource-surface {
-		--resource-line: var(--line);
 		--resource-black: var(--mc-colour-text-primary);
 		--resource-cream: var(--mc-colour-background);
 		--resource-blue: var(--accent);

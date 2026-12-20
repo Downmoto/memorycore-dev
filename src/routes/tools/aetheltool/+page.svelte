@@ -9,11 +9,7 @@
 <PageMetadata metadata={aetheltool.metadata} />
 
 <div class="page-shell tool-page">
-	<PageIntro
-		eyebrow="Creative tool"
-		title={aetheltool.name}
-		summary={aetheltool.summary}
-	/>
+	<PageIntro title={aetheltool.name} summary={aetheltool.summary} />
 	<section class="content-section" aria-labelledby="construction-heading">
 		<Typography variant="h2" id="construction-heading"
 			>Under construction</Typography
