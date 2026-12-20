@@ -32,7 +32,7 @@ Use the platform's default HTML and ordinary-static-file revalidation. Cache con
 
 This procedure occurs before commercial promotion.
 
-1. Freeze the approved candidate on `feat/website-overhaul`, record its SHA, and pass full acceptance on its Worker Preview.
+1. Freeze the approved candidate on `feat/precision-redesign`, record its SHA, and pass full acceptance on its Worker Preview.
 2. Create or connect the Worker after committed Wrangler configuration exists. Set `main` as production, enable branch previews, and leave custom domains disconnected.
 3. Add `memorycore.dev` to Cloudflare Free. Export the Porkbun zone and current public answers. Reproduce every web, Proton verification, MX, SPF, DKIM, DMARC, and service record. Keep mail records DNS only, exactly one SPF record, and Cloudflare Email Routing disabled.
 4. Query the assigned Cloudflare nameservers directly and compare them with current authoritative answers. Stop on any mismatch. If Porkbun has a DNSSEC DS record, remove it at least 24 hours before delegation and confirm removal.

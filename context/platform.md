@@ -5,7 +5,7 @@ Last reviewed: 2026-11-19
 
 ## Repository strategy
 
-Reuse `Downmoto/memorycore-dev`. Develop the replacement on `feat/website-overhaul` and keep `main` deployable until the replacement passes release acceptance and cutover.
+Reuse `Downmoto/memorycore-dev`. Develop the replacement on `feat/precision-redesign` and keep `main` deployable until the replacement passes release acceptance and cutover.
 
 The existing implementation is historical reference. Its routes, layout, copy, animation, artwork, navigation, and README-rendering approach do not define the replacement architecture.
 

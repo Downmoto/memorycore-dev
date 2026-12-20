@@ -1,7 +1,7 @@
 # Plan: memorycore.dev launch
 
 Status: Current
-Last reviewed: 2026-11-20
+Last reviewed: 2026-12-19
 Owner: Arad Fadaei
 
 ## Objective
@@ -10,11 +10,9 @@ Launch the approved static SvelteKit website on Cloudflare without disrupting th
 
 ## Current position
 
-The website implementation and whole-site refinement are complete on `feat/website-overhaul`. The site uses `@memorycore/design` 0.2.1, prerenders every published route, and passes the current automated verification suite.
+The approved redesign on `feat/precision-redesign` supersedes the earlier overhaul. The design checkpoint is `83889b0` and uses `@memorycore/design` 0.3.1. Release checks must cover the final migration commit. The previous tag `release-candidate-2026-11-20`, its CI results and its Worker Preview belong to the superseded site.
 
-Home, Tools, libraries, About, Community, Resources preview, Privacy preview, and the error response have completed focused visual refinement. Automated checks cover route rendering, metadata, structured data, accessibility scanning, no-JavaScript navigation, responsive overflow, interactions, performance budgets, sitemap generation, and `404` behaviour.
-
-The release candidate still requires clean-checkout evidence, manual acceptance, final Privacy and rights approval, and review of a Worker Preview built from the candidate commit.
+Follow the [repository setup](README.md) and [cutover and rollback procedure](context/release.md). Public checks on 2026-12-19 found Vercel serving www, Porkbun nameservers and Proton MX records. GitHub reported `main` as unprotected. Enable required PR review and the Verify workflow check before merging. Recheck these facts before delegation.
 
 Library documentation remains on docs.rs for launch. Resources contain no public downloads. Privacy remains `preview` and `noindex` until its launch gates are complete.
 
@@ -24,13 +22,13 @@ Complete these sections in order.
 
 ### 1. Freeze and verify the release candidate
 
-- [x] Update time-sensitive product, library, provider, external-link, and review-date facts.
-- [x] Run `npm ci` from a clean checkout.
-- [x] Run `npm run verify` from that clean checkout.
-- [x] Require the matching GitHub Actions checks to pass without skipped or flaky tests.
-- [x] Record the candidate commit SHA and the last verified production rollback version.
+- [ ] Update time-sensitive product, library, provider, external-link, and review-date facts.
+- [ ] Run `npm ci` from a clean checkout.
+- [ ] Run `npm run verify` from that clean checkout.
+- [ ] Require the matching GitHub Actions checks to pass without skipped or flaky tests.
+- [ ] Record the candidate commit SHA and the last verified production rollback version.
 
-Candidate record: annotated tag `release-candidate-2026-11-20`. Production rollback: `4ba7e3c`, recorded by GitHub as a successful Production deployment on 2026-09-11.
+The current Vercel rollback baseline is `4ba7e3cd9cbc1d20ecd6fa64ad2efe1a600ac15f`, the latest successful GitHub Production deployment found on 2026-12-19. Confirm and save the actual Vercel deployment URL before pausing automation.
 
 ### 2. Complete manual content, rights, browser, and accessibility acceptance
 
@@ -42,6 +40,8 @@ Candidate record: annotated tag `release-candidate-2026-11-20`. Production rollb
 - [ ] Test keyboard-only use, 400 percent zoom, 200 percent text scaling, text-spacing overrides, forced colours, reduced motion, font fallback, print output, and blocked optional media.
 - [ ] Test VoiceOver with Safari on macOS and iOS, and NVDA with Firefox on Windows, for the shell and each unique interactive pattern.
 - [ ] Resolve every confirmed WCAG 2.2 Level A or AA failure.
+
+Prior review identified outstanding provenance for the four decorative figures on Home, About, Community and the error page. Confirm permissions and attribution for the actual deployed asset inventory. The earlier WebKit footer icon fix is included in the redesign and needs a fresh browser check.
 
 ### 3. Complete the Privacy and operational launch gates
 

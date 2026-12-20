@@ -11,7 +11,7 @@ This file contains the stable constraints shared by implementation tasks. `CONTE
 ## Repository and dependency boundary
 
 - Reuse `Downmoto/memorycore-dev` and preserve its history.
-- Develop the replacement on `feat/website-overhaul` while `main` remains deployable.
+- Develop the replacement on `feat/precision-redesign` while `main` remains deployable.
 - Keep the website repository public.
 - Consume `@memorycore/design` as a normal versioned package dependency through documented public exports.
 - Commit the resolved package version in `package-lock.json`.

@@ -97,9 +97,9 @@
 					rel="external"
 				>
 					{#if destination.id === 'memorycore-github'}
-						<GithubLogoIcon weight="fill" size="var(--mc-size-icon-compact)" />
+						<GithubLogoIcon aria-hidden="true" weight="fill" />
 					{:else}
-						<YoutubeLogoIcon weight="fill" size="var(--mc-size-icon-compact)" />
+						<YoutubeLogoIcon aria-hidden="true" weight="fill" />
 					{/if}
 				</Button>
 			{/each}
@@ -148,6 +148,11 @@
 		display: flex;
 		gap: var(--mc-space-2);
 		margin-inline-start: auto;
+	}
+
+	.social-links :global(svg) {
+		block-size: var(--mc-size-icon-compact);
+		inline-size: var(--mc-size-icon-compact);
 	}
 
 	.footer-section {

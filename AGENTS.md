@@ -68,4 +68,4 @@ Do not load every context file by default. Read the files named for the current 
 
 - Use Conventional Commit messages with one of: `fix:`, `feat:`, `build:`, `chore:`, `ci:`, `docs:`, `style:`, `refactor:`, `perf:`, or `test:`.
 - Prefix branch names by intent, usually `feat/`, `refactor/`, or `docs/`.
-- Use `feat/website-overhaul` for the approved replacement implementation unless the repository state requires an owner-approved change.
+- Use `feat/precision-redesign` for the approved replacement implementation unless the repository state requires an owner-approved change.

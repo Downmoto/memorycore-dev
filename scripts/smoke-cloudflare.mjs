@@ -1,0 +1,115 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const origin = new URL(process.argv[2] ?? 'http://127.0.0.1:8797');
+const worker = origin.hostname.endsWith('.workers.dev');
+const live = origin.hostname === 'www.memorycore.dev';
+assert(
+	origin.hostname === '127.0.0.1' ||
+		((worker || live) && origin.protocol === 'https:'),
+	'Expected local Wrangler, a workers.dev URL or production www'
+);
+
+async function check(path, status = 200) {
+	const response = await fetch(new URL(path, origin), {
+		redirect: 'manual',
+		signal: AbortSignal.timeout(15000)
+	});
+	assert.equal(response.status, status, path);
+	return response;
+}
+
+const redirects = await readFile(
+	new URL('../static/_redirects', import.meta.url),
+	'utf8'
+);
+for (const line of redirects.trim().split('\n')) {
+	const [path, target, code] = line.split(/\s+/);
+	const query = '?source=cutover';
+	const response = await check(path + query, Number(code));
+	assert.equal(
+		new URL(response.headers.get('location'), origin).href,
+		new URL(target + query, origin).href,
+		path
+	);
+}
+const canonical = 'https://www.memorycore.dev';
+const sitemap = await (await check('/sitemap.xml')).text();
+const robots = await (await check('/robots.txt')).text();
+assert(robots.includes('Sitemap: ' + canonical + '/sitemap.xml'));
+const preview = '/resources/syntax-of-defining-syntax-preview';
+const paths = [
+	'/',
+	'/tools',
+	'/tools/dithertool',
+	'/tools/aetheltool',
+	'/libraries',
+	'/libraries/ditherlib',
+	'/libraries/aethellib',
+	'/resources',
+	'/about',
+	'/community',
+	'/privacy',
+	preview
+];
+const images = new Set();
+for (const path of paths) {
+	const response = await check(path);
+	const html = await response.text();
+	assert(
+		html.includes('rel="canonical" href="' + canonical + path + '"'),
+		path
+	);
+	assert.equal(response.headers.get('x-frame-options'), 'DENY', path);
+	assert.equal(response.headers.get('x-content-type-options'), 'nosniff', path);
+	assert.equal(
+		/noindex/i.test(response.headers.get('x-robots-tag') ?? ''),
+		worker,
+		path
+	);
+	const indexable = !['/privacy', '/resources', preview].includes(path);
+	assert.equal(
+		sitemap.includes('<loc>' + canonical + path + '</loc>'),
+		indexable,
+		path
+	);
+	assert(
+		html.includes(
+			'name="robots" content="' +
+				(indexable ? 'index' : 'noindex') +
+				', follow"'
+		),
+		path
+	);
+	if (!live)
+		assert.doesNotMatch(html, /static\.cloudflareinsights\.com|data-cf-beacon/);
+	for (const [, src] of html.matchAll(/src="(\/images\/[^"]+)"/g))
+		images.add(src);
+	if (path === '/') {
+		const asset = html.match(/"([^"]*\/_app\/immutable\/[^"]+\.js)"/)?.[1];
+		assert(asset);
+		const cache = (await check(asset)).headers.get('cache-control');
+		assert.match(cache, /max-age=31536000/);
+		assert.match(cache, /immutable/);
+	}
+}
+for (const path of ['/missing-cutover-page', '/tools/missing-cutover-page']) {
+	const html = await (await check(path, 404)).text();
+	assert.match(html, /Page unavailable/);
+	for (const [, src] of html.matchAll(/src="(\/images\/[^"]+)"/g))
+		images.add(src);
+}
+for (const path of images)
+	assert.match(
+		(await check(path)).headers.get('content-type'),
+		/^image\//,
+		path
+	);
+console.log(
+	'Cloudflare smoke checks passed for',
+	origin.origin,
+	paths.length,
+	'pages and',
+	images.size,
+	'images'
+);

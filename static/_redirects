@@ -1,0 +1,12 @@
+/aethel /tools/aetheltool 301
+/aethel/ /tools/aetheltool 301
+/dithertool /tools/dithertool 301
+/dithertool/ /tools/dithertool 301
+/aethellib /libraries/aethellib 301
+/aethellib/ /libraries/aethellib 301
+/ditherlib /libraries/ditherlib 301
+/ditherlib/ /libraries/ditherlib 301
+/aethellib/docs https://docs.rs/aethellib/latest/aethellib/ 301
+/aethellib/docs/ https://docs.rs/aethellib/latest/aethellib/ 301
+/ditherlib/docs https://docs.rs/ditherlib/latest/ditherlib/ 301
+/ditherlib/docs/ https://docs.rs/ditherlib/latest/ditherlib/ 301
