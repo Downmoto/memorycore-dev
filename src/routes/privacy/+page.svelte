@@ -54,9 +54,9 @@
 				<Typography variant="h2" id="email-heading"
 					>Email and privacy requests</Typography
 				><Typography variant="p"
-					>MemoryCore uses Proton Mail to receive and reply to email. MemoryCore
-					uses your email address, message and any attachments to handle your
-					request. Please send only the details needed to answer your question.</Typography
+					>MemoryCore uses your email address, message and any attachments to
+					handle your request. Please send only the details needed to answer
+					your question.</Typography
 				><Typography variant="p"
 					>To ask about your personal information or request access, correction
 					or deletion, contact Arad Fadaei at <Button
