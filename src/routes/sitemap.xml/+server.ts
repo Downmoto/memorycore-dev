@@ -1,3 +1,4 @@
+import { visibleResources } from '../../lib/content/resources.server';
 import type { RequestHandler } from './$types';
 import { libraries, tools } from '../../lib/content/catalogue';
 import { fixedPages } from '../../lib/content/pages';
@@ -14,7 +15,8 @@ export const GET: RequestHandler = () => {
 		},
 		...tools,
 		...libraries,
-		...fixedPages
+		...fixedPages,
+		...visibleResources
 	].filter(
 		({ metadata, publicationState }) =>
 			metadata.indexing === 'index' && publicationState === 'published'

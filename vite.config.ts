@@ -1,3 +1,4 @@
+import { visibleResources } from './src/lib/content/resources.server.ts';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { mdsvex } from 'mdsvex';
@@ -7,6 +8,18 @@ export default defineConfig({
 	plugins: [
 		sveltekit({
 			adapter: adapter(),
+			prerender: {
+				handleUnseenRoutes({ routes, message }) {
+					// The archive can have no public detail pages.
+					if (
+						visibleResources.length === 0 &&
+						routes.length === 1 &&
+						routes[0] === '/resources/[reference]'
+					)
+						return;
+					throw new Error(message);
+				}
+			},
 			output: { bundleStrategy: 'single' },
 			csp: {
 				mode: 'hash',

@@ -1,7 +1,7 @@
 import { libraries, tools } from './catalogue';
 import { externalDestinations } from './external-destinations';
 import { fixedPages } from './pages';
-import { resources } from './resources';
+import { resources } from './resources.server';
 import { site } from './site';
 
 function assertUnique<T extends { id: string }>(

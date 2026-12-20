@@ -39,7 +39,7 @@ src/
       documentation.ts
       external-destinations.ts
       privacy.ts
-      resources.ts
+      resources.server.ts
       site.ts
       types.ts
       validate.server.ts

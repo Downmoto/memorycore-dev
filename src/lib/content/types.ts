@@ -107,6 +107,7 @@ export type ResourceCorrection = {
 };
 
 export type Resource = MaintainedRecord & {
+	hidden?: boolean;
 	reference: string;
 	code: string;
 	title: string;

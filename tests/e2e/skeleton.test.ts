@@ -1,3 +1,7 @@
+import {
+	resources,
+	visibleResources
+} from '../../src/lib/content/resources.server';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
@@ -11,11 +15,37 @@ const routes = [
 	'/libraries/ditherlib',
 	'/libraries/aethellib',
 	'/resources',
-	'/resources/syntax-of-defining-syntax-preview',
+	...visibleResources.map((resource) => resource.metadata.canonicalPath),
 	'/community',
 	'/about',
 	'/privacy'
 ];
+
+test('the resource archive exposes only visible records', async ({
+	page,
+	request
+}) => {
+	await page.goto('/resources');
+	const links = await page
+		.locator('main a')
+		.evaluateAll((anchors) => anchors.map((a) => a.getAttribute('href')));
+	const sitemap = await (await request.get('/sitemap.xml')).text();
+	for (const resource of resources) {
+		const path = resource.metadata.canonicalPath;
+		const visible =
+			!resource.hidden &&
+			['published', 'preview'].includes(resource.publicationState);
+		expect(links.includes(path)).toBe(visible);
+		expect((await request.get(path)).status()).toBe(visible ? 200 : 404);
+		expect(
+			sitemap.includes('<loc>https://www.memorycore.dev' + path + '</loc>')
+		).toBe(visible && resource.metadata.indexing === 'index');
+	}
+	if (!visibleResources.length)
+		await expect(
+			page.getByRole('heading', { name: 'The archive is empty' })
+		).toBeVisible();
+});
 
 for (const route of routes) {
 	test(`${route} renders the route skeleton`, async ({ page }) => {

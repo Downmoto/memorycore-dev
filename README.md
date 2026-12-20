@@ -2,6 +2,12 @@
 
 The replacement for Vercel lives on `feat/precision-redesign`. Open its pull request directly against `main`. The old overhaul branch and November candidate are historical. Preserve their history and leave the old worktree alone.
 
+## Hide or restore a resource
+
+Set `hidden: true` on the record in [the resource catalogue](src/lib/content/resources.server.ts) and rebuild. The archive, detail routes and sitemap omit hidden records. Remove the flag or set it to `false` to restore a preview or published record. Drafts remain offline. Run `npm run verify` before deploying.
+
+The switch only controls the new site build. Earlier deployments, repository history and separately hosted files can remain accessible. Keep private material outside the repository and remove public downloads separately if needed.
+
 ## Verify a clean checkout
 
 Use Node 24.9 or later in the 24.x line and npm 11. Run these commands at the repository root.

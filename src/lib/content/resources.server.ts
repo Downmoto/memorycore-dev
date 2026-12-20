@@ -106,6 +106,7 @@ export const resources: readonly Resource[] = [
 			'This preview demonstrates the Resource template. No downloadable files are published from this record.',
 		corrections: [],
 		publicationState: 'preview',
+		hidden: true,
 		owner: 'Arad Fadaei',
 		reviewedAt: '2026-11-20',
 		metadata: {
@@ -118,6 +119,8 @@ export const resources: readonly Resource[] = [
 	}
 ];
 
-export function getResource(reference: string): Resource | undefined {
-	return resources.find((resource) => resource.reference === reference);
-}
+export const visibleResources = resources.filter(
+	({ hidden, publicationState }) =>
+		!hidden &&
+		(publicationState === 'preview' || publicationState === 'published')
+);

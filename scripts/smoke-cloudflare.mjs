@@ -1,3 +1,4 @@
+import { visibleResources } from '../src/lib/content/resources.server.ts';
 import { request } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -38,7 +39,9 @@ const canonical = 'https://www.memorycore.dev';
 const sitemap = await (await check('/sitemap.xml')).text();
 const robots = await (await check('/robots.txt')).text();
 assert(robots.includes('Sitemap: ' + canonical + '/sitemap.xml'));
-const preview = '/resources/syntax-of-defining-syntax-preview';
+const previews = visibleResources
+	.filter((r) => r.publicationState === 'preview')
+	.map((r) => r.metadata.canonicalPath);
 const paths = [
 	'/',
 	'/tools',
@@ -51,7 +54,7 @@ const paths = [
 	'/about',
 	'/community',
 	'/privacy',
-	preview
+	...visibleResources.map((r) => r.metadata.canonicalPath)
 ];
 const images = new Set();
 for (const path of paths) {
@@ -68,7 +71,7 @@ for (const path of paths) {
 		worker,
 		path
 	);
-	const indexable = !['/privacy', '/resources', preview].includes(path);
+	const indexable = !['/privacy', '/resources', ...previews].includes(path);
 	assert.equal(
 		sitemap.includes('<loc>' + canonical + path + '</loc>'),
 		indexable,

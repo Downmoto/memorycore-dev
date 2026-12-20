@@ -5,11 +5,8 @@
 	import ResourceSurface from '../../lib/components/resources/ResourceSurface.svelte';
 	import PageMetadata from '../../lib/components/site/PageMetadata.svelte';
 	import { pages } from '../../lib/content/pages';
-	import { resources } from '../../lib/content/resources';
-
-	const previewResource = resources.find(
-		({ publicationState }) => publicationState === 'preview'
-	);
+	import type { PageProps } from './$types';
+	let { data }: PageProps = $props();
 
 	const packetParts = [
 		{
@@ -46,35 +43,22 @@
 		/>
 		<ResourceSection
 			id="archive-status"
-			label="Archive / 000"
-			title={previewResource
-				? 'Preview the Resource system'
-				: 'The archive is empty'}
+			label={'Archive / ' + String(data.resources.length).padStart(3, '0')}
+			title={data.resources.length ? 'Video resources' : 'The archive is empty'}
 		>
 			<div class="empty-copy">
-				{#if previewResource}
-					<Typography variant="p"
-						>This catalogue item demonstrates the full Resource page before the
-						first video packet is ready for release.</Typography
-					>
-					<Button
-						appearance="primary"
-						size="large"
-						href={previewResource.metadata.canonicalPath}
-						>Open {previewResource.title}</Button
+				{#each data.resources as resource (resource.href)}
+					<Button appearance="primary" href={resource.href}
+						>{resource.publicationState === 'preview' ? 'Preview' : 'Open'}
+						{resource.title}</Button
 					>
 				{:else}
 					<Typography variant="p"
-						>Resources will appear here when a MemoryCore video has a complete
-						reviewed source packet, cleared assets, and dependable downloads.</Typography
+						>Files, citations and research will appear here when MemoryCore
+						publishes the first video resource.</Typography
 					>
-				{/if}
-				<Typography variant="p">
-					Each published Resource will identify its files, sources, rights,
-					revisions, and genuine relationships to MemoryCore work.
-				</Typography>
+				{/each}
 			</div>
-
 			<div class="packet-grid" aria-label="Contents of a Resource packet">
 				{#each packetParts as part (part.index)}
 					<article class="packet-part">
