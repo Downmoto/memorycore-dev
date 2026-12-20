@@ -116,12 +116,17 @@ try {
 } finally {
 	await navigation.dispose();
 }
-for (const path of images)
-	assert.match(
-		(await check(path)).headers.get('content-type'),
-		/^image\//,
-		path
-	);
+for (const path of images) {
+	const response = await check(path);
+	assert.match(response.headers.get('content-type'), /^image\//, path);
+	if (path.startsWith('/images/error/')) {
+		const bytes = (await response.arrayBuffer()).byteLength;
+		assert(
+			bytes <= 400_000,
+			path + ' exceeds the 400 KB image budget at ' + bytes + ' bytes'
+		);
+	}
+}
 console.log(
 	'Cloudflare smoke checks passed for',
 	origin.origin,
